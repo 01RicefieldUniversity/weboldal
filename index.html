@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Csík Dániel – böngészős játékok és alkalmazások</title>
+<meta name="description" content="Csík Dániel böngészőben futtatható játékai és alkalmazásai. Játszd az 1956 – A Pincében és a Barikádon című stratégiai játékot telepítés nélkül.">
+<meta name="theme-color" content="#06120b">
+<link rel="canonical" href="https://csik.app/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://csik.app/">
+<meta property="og:title" content="Csík Dániel – böngészős játékok és alkalmazások">
+<meta property="og:description" content="1956 – A Pincében és a Barikádon: stratégiai játék a böngésződben, telepítés nélkül.">
+<meta property="og:image" content="https://csik.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(assets/inter-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+20A0-20AB,U+2113}
+:root{color-scheme:dark;--bg:#06120b;--bg2:#0a1c11;--card:#0d2115;--line:#1d4a2e;--ink:#f3faf5;--soft:#b9cdc0;--green:#4ade80;--amber:#fbbf24;--blue:#38bdf8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,42px);font-weight:800}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:14px;border:1px solid #2b5c3d;background:#10281a;font-weight:700;text-decoration:none;transition:.2s}
+.btn:hover{border-color:var(--green);transform:translateY(-2px)}
+.btn.main{border-color:transparent;background:linear-gradient(135deg,#15803d,#16a34a);color:#fff;box-shadow:0 10px 30px #16a34a55}
+.btn svg{width:18px;height:18px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:#0c2415;color:#c9f5d8;font-size:14px;font-weight:600}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--green));box-shadow:0 0 10px var(--c,var(--green))}
+.amber{--c:var(--amber);border-color:#5f4a12;background:#241c08;color:#fde9a9}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:#06120bf2;border-bottom:1px solid #143421}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:22px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.logo img{width:38px;height:38px}.logo b{color:var(--green)}
+nav{display:flex;gap:4px}nav a{padding:10px 13px;border-radius:10px;font-size:16px;font-weight:500;text-decoration:none;color:#dcebe1}nav a:hover{background:#11301d;color:#fff}
+#lang{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #2b5c3d;border-radius:12px;background:#10281a;color:#8fa898;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
+#lang:hover{border-color:var(--green)}#lang svg{width:20px;height:20px;color:var(--green)}
+html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
+@media(max-width:760px){html{scroll-padding-top:124px}header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}nav{order:3;width:100%;justify-content:space-between;padding-bottom:4px}nav a{padding:10px 8px}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img src="assets/favicon.svg" alt="" width="38" height="38"><span>csik<b>.app</b></span></a>
+  <nav aria-label="Menü" data-en-aria="Menu"><a href="#jatekok" data-en="Games">Játékok</a><a href="#alkalmazasok" data-en="Apps">Alkalmazások</a><a href="#info" data-en="Info">Infó</a></nav>
+  <button id="lang" type="button" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19M12 2.5c-6 6-6 13 0 19"/></svg><span class="hu">HU</span><span class="en">EN</span></button>
+</div></header>
+
+<main id="top">
+<style>
+.hero{background:radial-gradient(60% 80% at 78% 35%,#0f4526 0,#0a2414 45%,transparent 75%),linear-gradient(#ffffff06 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/44px 44px;padding:clamp(44px,7vw,88px) 0 clamp(56px,7vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,62px);font-weight:800}
+.hero h1 span{display:block;margin-top:10px;font-size:.52em;line-height:1.2;color:var(--green)}
+.hero p{margin:24px 0 32px;max-width:34em;font-size:19px;color:#d3e4d9}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.scene{position:relative;border:1px solid #27603b;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 30px 80px #000a}
+.scene img{width:100%}
+.scene .pill{position:absolute;left:16px;bottom:16px;background:#06120be8}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Csík Dániel <span data-en="Games and apps that run in your browser">Játékok és alkalmazások a böngésződben</span></h1>
+    <p data-en="I’m Dániel Csík. I was born in 1985 and live in Hungary. I develop games and applications that run in the browser, using innovative solutions.">Csík Dániel vagyok, Magyarországon élek, 1985-ben születtem. Böngészőben futtatható játékok és alkalmazások fejlesztésével foglalkozom, innovatív megoldások révén.</p>
+    <div class="cta"><a class="btn main" href="1956/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Play 1956">Az 1956 indítása</span></a><a class="btn" href="#jatekok" data-en="About the game">A játék ismertetője</a></div>
+  </div>
+  <a class="scene" href="1956/" aria-label="Az 1956 – A Pincében és a Barikádon indítása" data-en-aria="Play 1956 – In the Cellar and on the Barricade"><img src="assets/jatek-varos.webp" width="1200" height="675" alt="Képernyőkép a játékból: budapesti bérházak, körút és piac felülnézetből" data-en-alt="Screenshot from the game: Budapest tenements, a boulevard and a market seen from above"><span class="pill" data-en="Playable now">Már játszható</span></a>
+</div></section>
+
+<style>
+.work{padding:clamp(56px,8vw,96px) 0;background:var(--bg2);border-block:1px solid #143421}
+[role=tablist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+[role=tab]{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--soft);font:800 clamp(20px,3vw,28px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:.2s}
+[role=tab]:hover{border-color:var(--green)}
+[role=tab][aria-selected=true]{background:linear-gradient(135deg,#14532d,#166534);border-color:var(--green);color:#fff}
+[role=tab] .pill{letter-spacing:0}
+.game{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--card)}
+.cover{aspect-ratio:21/9;width:100%;object-fit:cover;object-position:50% 72%}
+.body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(24px,4vw,48px)}
+.body h2{margin-bottom:20px}.body p+p{margin-top:16px}.body p{color:#d3e4d9;max-width:38em}
+.body .note{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px}
+.body .cta{margin-top:28px}
+.shots{display:grid;gap:14px;align-content:start}.shots img{border-radius:16px;border:1px solid var(--line);width:100%}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line)}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:24px clamp(16px,2.5vw,32px)}dl div+div{border-left:1px solid var(--line)}
+dd{margin:0;font-size:34px;font-weight:800;line-height:1.15;color:var(--green)}div:nth-child(3) dd{color:var(--amber)}div:nth-child(4) dd{color:var(--blue)}
+dt{font-size:15px;line-height:1.4;color:var(--soft)}
+.soon{display:grid;justify-items:center;gap:18px;text-align:center;padding:clamp(48px,8vw,88px) 24px;border:1px dashed #6b551a;border-radius:26px;background:#120f05}
+.soon p{max-width:32em;color:#d3e4d9}
+@media(max-width:820px){.body{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/9}dl{grid-template-columns:repeat(2,minmax(0,1fr))}dl div:nth-child(3){border-left:0}dl div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){[role=tablist]{gap:10px}[role=tab]{padding:16px;flex-direction:column;align-items:flex-start;justify-content:flex-start;font-size:18px}[role=tab] .pill{font-size:13px;padding:4px 10px}.cta .btn{width:100%}}
+</style>
+<section class="work" id="munkak"><div class="wrap">
+  <div role="tablist" aria-label="Válassz" data-en-aria="Choose">
+    <button role="tab" id="tab-jatekok" aria-controls="p-jatekok" aria-selected="true"><span data-en="Games">Játékok</span><span class="pill" data-en="Playable now">Már játszható</span></button>
+    <button role="tab" id="tab-alkalmazasok" aria-controls="p-alkalmazasok" aria-selected="false" tabindex="-1"><span data-en="Apps">Alkalmazások</span><span class="pill amber" data-en="Coming soon">Feltöltés alatt</span></button>
+  </div>
+
+  <div role="tabpanel" id="p-jatekok" aria-labelledby="tab-jatekok">
+    <article class="game">
+      <img class="cover" src="assets/1956-borito.webp" width="1600" height="900" loading="lazy" alt="Festett illusztráció: nemzetőrök barikádnál, lyukas zászló és sárga villamos egy budapesti utcán" data-en-alt="Painted illustration: National Guards at a barricade, a flag with a hole and a yellow tram on a Budapest street">
+      <div class="body">
+        <div>
+          <h2 data-en="1956 – In the Cellar and on the Barricade">1956 – A Pincében és a Barikádon</h2>
+          <p data-en="Budapest, after 23 October 1956. The Revolution has driven out the Communist leadership and the Soviet army has begun to withdraw, but uncertainty is great. Are the Soviets really leaving, or are they preparing a counter-attack?">Budapest, 1956. október 23. után. A forradalom elűzte a kommunista vezetést, és a szovjet hadsereg is elkezdett kivonulni, ám nagy a bizonytalanság. Tényleg elmennek, vagy nagy ellentámadásra készülnek?</p>
+          <p data-en="Your task is to organise civil defence in one district of the city. Set up shelters, supply the residents with food and medicine, recruit National Guards, and prepare for the attack of 4 November. Keep hope alive among the civilians, because your decisions may have irreversible consequences.">A feladatod, hogy a város egyik kerületében megszervezd a polgári védelmet. Alakíts ki óvóhelyeket, lásd el a lakókat élelmiszerrel és gyógyszerrel, toborozz nemzetőröket, és készülj fel a november 4-i támadásra. Tartsd életben a reményt a civilekben, mert a döntéseidnek visszafordíthatatlan következményei lehetnek.</p>
+          <p class="note" data-en="Based on real historical events, but set in a fictional location with a fictional storyline. Best played on a computer with a mouse. No installation needed, and your progress is saved in your browser.">Valódi történelmi eseményen alapul, de fiktív helyszínen és történettel játszódik. Számítógépen, egérrel a legjobb. Telepíteni nem kell, az állást a böngésződ menti.</p>
+          <div class="cta"><a class="btn main" href="1956/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Start the game">Játék indítása</span></a></div>
+        </div>
+        <div class="shots">
+          <img src="assets/jatek-ter.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a Nemzetőrség épülete és a piac" data-en-alt="Screenshot: the National Guard building and the market">
+          <img src="assets/jatek-korut.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a körút, a bérházak és a pályaudvar" data-en-alt="Screenshot: the boulevard, the tenements and the railway station">
+        </div>
+      </div>
+      <dl>
+        <div><dt data-en="days, from 1 to 4 November">nap, november 1-jétől 4-ig</dt><dd>4</dd></div>
+        <div><dt data-en="residential buildings to protect">lakóház, amelyet meg kell védened</dt><dd>60</dd></div>
+        <div><dt data-en="different endings">különböző befejezés</dt><dd>5</dd></div>
+        <div><dt data-en="languages: Hungarian, English, German, French, Russian">nyelv: magyar, angol, német, francia, orosz</dt><dd>5</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <div role="tabpanel" id="p-alkalmazasok" aria-labelledby="tab-alkalmazasok" hidden>
+    <div class="soon"><span class="pill amber" data-en="Coming soon">Feltöltés alatt</span><h2 data-en="Apps are on their way">Készülnek az alkalmazások</h2><p data-en="My browser-based applications will appear here. Until then, try the game.">Itt lesznek elérhetők a böngészőben futtatható alkalmazásaim. Addig is próbáld ki a játékot!</p></div>
+  </div>
+</div></section>
+
+<style>
+.info{padding:clamp(56px,8vw,96px) 0}
+.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:start}
+.info p{margin-top:18px;font-size:18px;color:#d3e4d9}
+.ways{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.ways li{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.ways div{flex:1}.ways small{display:block;font-size:15px;color:var(--soft)}.ways strong{font-size:18px;overflow-wrap:anywhere}
+.ways .btn{min-height:46px;padding:0 18px;font:700 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+footer{border-top:1px solid #143421;padding:28px 0;color:var(--soft);font-size:15px}
+@media(max-width:820px){.info .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.ways li{flex-wrap:wrap}.ways div{flex-basis:100%}.ways .btn{width:100%}}
+</style>
+<section class="info" id="info"><div class="wrap">
+  <div><h2 data-en="Info and support">Infó és támogatás</h2><p data-en="If you would like to support my work with a donation, you can do so in the following ways:">Amennyiben támogatnád adománnyal a munkámat, a következő módokon teheted meg:</p></div>
+  <ul class="ways">
+    <li><div><small>PayPal</small><strong>csdani8507@gmail.com</strong></div><button class="btn" type="button" data-copy="csdani8507@gmail.com" data-en="Copy">Másolás</button></li>
+    <li><div><small>Revolut</small><strong>@csik_d</strong></div><button class="btn" type="button" data-copy="@csik_d" data-en="Copy">Másolás</button></li>
+    <li><div><small data-en="X profile">X profil</small><strong>@pol_apost</strong></div><a class="btn" href="https://x.com/pol_apost" target="_blank" rel="noopener" data-en="Open">Megnyitás</a></li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Csík Dániel</div></footer>
+
+<script>
+{
+  const $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+
+  // --- Language: Hungarian is in the HTML, English in the data-en* attributes ---
+  const parts = [['data-en', null], ['data-en-alt', 'alt'], ['data-en-aria', 'aria-label']];
+  const items = parts.flatMap(([src, attr]) => $$(`[${src}]`).map(el => ({ el, attr, en: el.getAttribute(src), hu: attr ? el.getAttribute(attr) : el.textContent })));
+  const titles = { hu: document.title, en: 'Dániel Csík – browser games and apps' };
+  const langBtn = document.getElementById('lang');
+  function setLang(l) {
+    root.lang = l; document.title = titles[l];
+    for (const i of items) i.attr ? i.el.setAttribute(i.attr, i[l]) : i.el.textContent = i[l];
+    langBtn.title = l === 'hu' ? 'Switch to English' : 'Váltás magyarra'; langBtn.setAttribute('aria-label', langBtn.title);
+  }
+  langBtn.onclick = () => { const l = root.lang === 'hu' ? 'en' : 'hu'; setLang(l); try { localStorage.setItem('csik_lang', l); } catch (e) {} };
+  try { if (localStorage.getItem('csik_lang') === 'en') setLang('en'); } catch (e) {}
+
+  // --- Games / Apps tabs ---
+  const tabs = $$('[role=tab]'), names = ['jatekok', 'alkalmazasok'];
+  function pick(n) { tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById('p-' + names[i]).hidden = !on; }); }
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(i);
+    t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { pick(1 - i); tabs[1 - i].focus(); } };
+  });
+  function open(hash) { const n = names.indexOf(hash.slice(1)); if (n < 0) return false; pick(n); document.getElementById('munkak').scrollIntoView(); return true; }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { if (open(a.hash)) { e.preventDefault(); history.replaceState(null, '', a.hash); } }));
+  addEventListener('hashchange', () => open(location.hash)); open(location.hash);
+
+  // --- Copy buttons ---
+  $$('[data-copy]').forEach(b => b.onclick = async () => {
+    const hu = root.lang === 'hu'; let ok = true;
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { ok = false; getSelection().selectAllChildren(b.parentElement.querySelector('strong')); }
+    b.textContent = ok ? (hu ? 'Kimásolva' : 'Copied') : (hu ? 'Kijelölve' : 'Selected');
+    setTimeout(() => b.textContent = root.lang === 'hu' ? 'Másolás' : 'Copy', 1800);
+  });
+}
+</script>
+</body>
+</html>

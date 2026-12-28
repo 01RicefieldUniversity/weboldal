@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1956 – A Pincében és a Barikádon</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="tb" id="tb-date"></div>
+    <div class="tb" id="tb-civ" data-tip="civ"></div>
+    <div class="tb" id="tb-morale"><span id="tb-morale-l"></span><span class="bar"><i id="tb-morale-b"></i></span><b id="tb-morale-v"></b></div>
+    <div class="tb" id="tb-guard"></div>
+    <div class="tb" id="tb-houses"></div>
+    <div class="tb" id="tb-wave"></div>
+    <div class="sp"></div>
+    <button class="ib" id="bt-pause" title="Space">&#10074;&#10074;</button>
+    <button class="ib" id="bt-play">&#9654;</button>
+    <button class="ib" id="bt-fast">&#9654;&#9654; 4×</button>
+    <button class="ib" id="bt-gear">&#9881;</button>
+  </div>
+  <div id="side">
+    <button id="bt-guard"></button>
+    <button id="bt-recon"></button>
+  </div>
+  <div id="lpanel" class="panel hidden"></div>
+  <div id="rpanel" class="panel hidden"></div>
+  <div id="toasts"></div>
+  <div id="markers"></div>
+  <div id="hint" class="hidden"></div>
+  <div id="pausebadge" class="hidden"></div>
+  <button id="radio" title="ORION 115A">
+    <svg viewBox="0 0 120 84"><rect x="3" y="6" width="114" height="72" rx="10" fill="#7a4a2a" stroke="#2c1a0e" stroke-width="4"/><rect x="12" y="15" width="62" height="42" rx="5" fill="#d9c9a0" stroke="#3a2412" stroke-width="2"/><g stroke="#8a7a58" stroke-width="2"><path d="M16 22h54M16 28h54M16 34h54M16 40h54M16 46h54M16 52h54"/></g><rect x="80" y="15" width="30" height="20" rx="3" fill="#f3e6b8" stroke="#3a2412" stroke-width="2"/><path d="M84 30l12-9" stroke="#b02a1e" stroke-width="2"/><circle cx="87" cy="50" r="7" fill="#2c1a0e"/><circle cx="104" cy="50" r="7" fill="#2c1a0e"/><rect x="12" y="62" width="98" height="8" rx="3" fill="#e8dcc0" stroke="#3a2412" stroke-width="1.5"/></svg>
+    <i id="radio-dot"></i>
+  </button>
+  <div id="rot">
+    <button class="ib" id="bt-rl" title="Q">&#8630; 45°</button>
+    <button class="ib" id="bt-rr" title="E">45° &#8631;</button>
+  </div>
+</div>
+
+<div id="ghost" class="hidden"></div>
+<div id="menu" class="hidden"></div>
+<div id="modal" class="hidden"><div id="modal-box"></div></div>
+
+<div id="screen-open" class="screen hidden">
+  <div class="textbox" id="open-box"></div>
+</div>
+<div id="screen-lang" class="screen">
+  <div id="lang-box">
+    <h1>1956</h1>
+    <h2>A Pincében és a Barikádon</h2>
+    <div id="langs"></div>
+  </div>
+</div>
+<div id="loading" class="hidden"><span></span></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
