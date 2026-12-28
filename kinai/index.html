@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nǐ hǎo! Kínai nyelv magyaroknak</title>
+  <meta name="description" content="Kezdő kínai nyelvtanfolyam magyar anyanyelvűeknek: tizenkét lecke írásjegyekkel, pinjinnel, kiejtéssel és vonássorrenddel.">
+  <meta name="theme-color" content="#2f8f6b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23fff' stroke='%232f8f6b' stroke-width='5'/%3E%3Cpath d='M32 6v52M6 32h52' stroke='%23b5d8c9' stroke-width='2' stroke-dasharray='4 4'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%2318212b' font-family='KaiTi,STKaiti,serif'%3E好%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#view">Ugrás a tartalomra</a>
+
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#/" aria-label="Nǐ hǎo! – kezdőlap">
+        <span class="tian" lang="zh-Hans" aria-hidden="true"><i>你</i><i>好</i></span>
+        <span><b>Nǐ hǎo!</b><span class="tag">kínai magyaroknak</span></span>
+      </a>
+      <button class="info-btn" id="info-btn" type="button" aria-label="Információ" title="Információ" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Fő menü">
+    <a href="#/" data-tab="home"><span class="tian" lang="zh-Hans" aria-hidden="true"><i>课</i></span>Leckék</a>
+    <a href="#/kiejtes" data-tab="kiejtes"><span class="tian" lang="zh-Hans" aria-hidden="true"><i>音</i></span>Kiejtés</a>
+    <a href="#/ismetles" data-tab="ismetles"><span class="tian" lang="zh-Hans" aria-hidden="true"><i>习</i></span>Ismétlés</a>
+    <a href="#/szotar" data-tab="szotar"><span class="tian" lang="zh-Hans" aria-hidden="true"><i>典</i></span>Szótár</a>
+    <a href="#/beallitasok" data-tab="beallitasok"><span class="tian" lang="zh-Hans" aria-hidden="true"><i>设</i></span>Beállítások</a>
+  </nav>
+
+  <main id="view" tabindex="-1">
+    <noscript>Az alkalmazás futtatásához engedélyezd a JavaScriptet.</noscript>
+  </main>
+
+  <dialog id="word" aria-label="A szó részletei"></dialog>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="dlg">
+      <div class="dlg-top">
+        <h2 id="info-title">Információ</h2>
+        <button class="close" type="button" aria-label="Bezárás" data-close>×</button>
+      </div>
+      <dl class="credits">
+        <dt>Ötlet</dt><dd>Csík Dániel</dd>
+        <dt>Prompt-ok</dt><dd>Csík Dániel</dd>
+        <dt>Kódolás</dt><dd>Fable 5.2</dd>
+      </dl>
+      <p>Amennyiben támogatnád adománnyal a munkámat, a következő módokon teheted meg:</p>
+      <dl class="credits">
+        <dt>PayPal</dt><dd id="info-paypal"></dd>
+        <dt>Revolut</dt><dd>@csik_d</dd>
+      </dl>
+      <dl class="credits">
+        <dt>X profil</dt><dd><a href="https://x.com/pol_apost" target="_blank" rel="noopener">https://x.com/pol_apost</a></dd>
+      </dl>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/pinyin.js"></script>
+  <script src="vendor/hanzi-writer.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

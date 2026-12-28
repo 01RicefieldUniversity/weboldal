@@ -1,0 +1,372 @@
+/* Nǐ hǎo! – a kínai iskolai írásfüzet (田字格) világa: zöld rács, tinta, piros tanári toll. */
+
+@font-face { font-family: "Andika"; font-weight: 400; font-display: swap;
+  src: url("../vendor/fonts/andika-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2212; }
+@font-face { font-family: "Andika"; font-weight: 400; font-display: swap;
+  src: url("../vendor/fonts/andika-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+100-130, U+132-148, U+14A-151, U+154-1D4, U+1D9-1DA, U+1DD-2BA, U+1E00-1E9F; }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: swap;
+  src: url("../vendor/fonts/andika-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2212; }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: swap;
+  src: url("../vendor/fonts/andika-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+100-130, U+132-148, U+14A-151, U+154-1D4, U+1D9-1DA, U+1DD-2BA, U+1E00-1E9F; }
+
+:root {
+  --paper: #f3f7f4;
+  --sheet: #ffffff;
+  --ink: #18212b;
+  --pencil: #5a6772;
+  --grid: #2f8f6b;
+  --grid-soft: #b5d8c9;
+  --grid-wash: #e6f2ec;
+  --red: #cf3329;
+  --red-wash: #fbe9e7;
+  --marker: #ffe57a;
+  --t1: #1f62c4;
+  --t2: #1b8454;
+  --t3: #a85f00;
+  --t4: #cf3329;
+  --t0: #6c7781;
+  --latin: "Andika", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --kai: "KaiTi", "Kaiti SC", "STKaiti", "BiauKai", "DFKai-SB", "AR PL UKai CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "SimSun", "Noto Sans CJK SC", serif;
+  --w: 46rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--latin);
+  padding-bottom: 5.5rem;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.3rem; line-height: 1.25; font-weight: 700; }
+h3 { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--t1); outline-offset: 2px; }
+[lang="zh-Hans"] { font-family: var(--kai); }
+.muted { color: var(--pencil); }
+.small { font-size: 0.9rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 0.5rem; top: 0.5rem; background: var(--sheet); padding: 0.5rem 0.75rem; z-index: 50; }
+
+/* ---------- 田字格: az írásjegyek rácsa ---------- */
+.tian { --s: 56px; display: inline-flex; vertical-align: middle; }
+.tian > i {
+  font-style: normal; flex: none;
+  width: var(--s); height: var(--s);
+  display: grid; place-items: center;
+  font: 400 calc(var(--s) * 0.7)/1 var(--kai);
+  color: var(--ink);
+  border: 1.5px solid var(--grid);
+  margin-left: -1.5px;
+  background:
+    repeating-linear-gradient(90deg, var(--grid-soft) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat,
+    repeating-linear-gradient(0deg, var(--grid-soft) 0 3px, transparent 3px 6px) center / 1px 100% no-repeat,
+    var(--sheet);
+}
+.tian > i:first-child { margin-left: 0; }
+.tian.plain > i { background: var(--sheet); }
+
+/* ---------- pinjin, hangszínek ---------- */
+.py { font-weight: 400; white-space: nowrap; }
+.py .t1 { color: var(--t1); } .py .t2 { color: var(--t2); } .py .t3 { color: var(--t3); }
+.py .t4 { color: var(--t4); } .py .t0 { color: var(--t0); }
+
+/* ---------- fejléc, navigáció ---------- */
+.top {
+  background: var(--sheet); border-bottom: 1.5px solid var(--grid);
+  position: sticky; top: 0; z-index: 20;
+}
+.top-in { max-width: var(--w); margin: 0 auto; padding: 0.55rem 1rem; display: flex; align-items: center; gap: 0.75rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.brand .tian { --s: 30px; }
+.brand b { font-size: 1.15rem; line-height: 1; }
+.brand .tag { display: block; font-size: 0.8rem; color: var(--pencil); line-height: 1.2; }
+
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--sheet); border-top: 1.5px solid var(--grid);
+  display: flex; justify-content: center;
+  padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom));
+}
+.tabs a {
+  flex: 1; max-width: 7rem; text-decoration: none; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  font-size: 0.78rem; line-height: 1.2; color: var(--pencil); padding: 0.2rem 0;
+  position: relative;
+}
+.tabs a .tian { --s: 34px; }
+.tabs a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.tabs a[aria-current="page"] .tian > i { background: var(--marker); }
+.tabs .badge {
+  position: absolute; top: -2px; left: calc(50% + 10px);
+  background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 700; line-height: 1;
+  padding: 0.2rem 0.38rem; border-radius: 1rem; min-width: 1.2rem;
+}
+@media (min-width: 52rem) {
+  body { padding-bottom: 2rem; }
+  .tabs { position: sticky; top: 0; bottom: auto; border-top: 0; border-bottom: 0; background: none; z-index: 21;
+    max-width: var(--w); margin: -3.55rem auto 0; height: 3.55rem; justify-content: flex-end; padding: 0 1rem; pointer-events: none; }
+  .tabs a { flex: none; flex-direction: row; gap: 0.4rem; padding: 0 0.6rem; font-size: 0.9rem; pointer-events: auto; max-width: none; }
+  .tabs a .tian { --s: 28px; }
+  .tabs .badge { left: 22px; top: 6px; }
+  .brand .tag { display: none; }
+  .tabs { padding-right: 3.9rem; }
+  .tabs a { padding: 0 0.45rem; }
+  .brand b { font-size: 1.3rem; }
+  .top-in { min-height: 3.55rem; }
+}
+
+main { max-width: var(--w); margin: 0 auto; padding: 1.5rem 1rem 2rem; }
+main:focus { outline: none; }
+.stack > * + * { margin-top: 1rem; }
+.stack-l > * + * { margin-top: 2rem; }
+
+/* ---------- gombok ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border: 1.5px solid var(--ink); background: var(--ink); color: #fff;
+  padding: 0.65rem 1.15rem; border-radius: 6px; font-weight: 700; text-decoration: none; line-height: 1.2;
+}
+.btn:hover { background: #2a3744; }
+.btn.ghost { background: var(--sheet); color: var(--ink); }
+.btn.ghost:hover { background: var(--grid-wash); }
+.btn.danger { background: var(--sheet); color: var(--red); border-color: var(--red); }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.say {
+  flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1.5px solid var(--grid); background: var(--sheet); color: var(--grid);
+  display: inline-grid; place-items: center; padding: 0;
+}
+.say:hover { background: var(--grid-wash); }
+.say svg { width: 1.2rem; height: 1.2rem; }
+.say.big { width: 4.5rem; height: 4.5rem; border-width: 2px; }
+.say.big svg { width: 2.2rem; height: 2.2rem; }
+.back { display: inline-block; color: var(--pencil); font-size: 0.95rem; margin-bottom: 0.6rem; }
+
+/* ---------- kezdőlap ---------- */
+.hero {
+  background: var(--sheet); border: 1.5px solid var(--grid); padding: 1.5rem 1.25rem;
+  display: grid; gap: 1.25rem; justify-items: start;
+}
+.hero .tian { --s: clamp(72px, 24vw, 132px); }
+.hero .tian.n3 { --s: clamp(60px, 21vw, 112px); }
+.hero .tian.n4 { --s: clamp(48px, 17vw, 96px); }
+.hero .py { font-size: 1.5rem; }
+.hero-word { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.hero p { max-width: 34rem; }
+@media (min-width: 40rem) { .hero { padding: 2rem; } }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--grid); background: var(--sheet); }
+.stats div { padding: 0.8rem 1rem; border-left: 1px dashed var(--grid-soft); }
+.stats div:first-child { border-left: 0; }
+.stats b { display: block; font-size: 1.6rem; line-height: 1.1; }
+.stats span { font-size: 0.85rem; color: var(--pencil); }
+
+.lessons { list-style: none; margin: 0; padding: 0; border: 1.5px solid var(--grid); background: var(--sheet); }
+.lessons li + li { border-top: 1px dashed var(--grid-soft); }
+.lessons a { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0.9rem; align-items: center; padding: 0.85rem 1rem; text-decoration: none; }
+.lessons a:hover { background: var(--grid-wash); }
+.lessons .no { font-weight: 700; color: var(--grid); font-size: 1.1rem; text-align: right; }
+.lessons .zh { font-family: var(--kai); font-size: 1.35rem; margin-left: 0.4rem; font-weight: 400; }
+.lessons .meta { font-size: 0.85rem; color: var(--pencil); }
+.bar { height: 4px; background: var(--grid-wash); margin-top: 0.4rem; max-width: 12rem; }
+.bar i { display: block; height: 100%; background: var(--grid); }
+
+/* piros pecsét a teljesített leckén */
+.seal {
+  font-family: var(--kai); color: var(--red); border: 2px solid var(--red); border-radius: 5px;
+  width: 2.5rem; height: 2.5rem; display: grid; place-items: center; font-size: 1.05rem; line-height: 1;
+  transform: rotate(-7deg); letter-spacing: 0; writing-mode: vertical-rl; text-orientation: upright;
+}
+.seal.big { width: 5rem; height: 5rem; font-size: 2.1rem; border-width: 3px; }
+.seal.pending { color: var(--grid-soft); border-color: var(--grid-soft); border-style: dashed; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .seal.stamp { animation: stamp 0.35s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes stamp { from { transform: rotate(-7deg) scale(2.2); opacity: 0; } to { transform: rotate(-7deg) scale(1); opacity: 1; } }
+}
+
+/* ---------- lecke ---------- */
+.lesson-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.lesson-head .tian { --s: 52px; }
+.sub { display: flex; gap: 0; border-bottom: 1.5px solid var(--grid); margin: 1.25rem 0 1.25rem; overflow-x: auto; }
+.sub a { padding: 0.55rem 0.9rem; text-decoration: none; color: var(--pencil); white-space: nowrap; border: 1.5px solid transparent; border-bottom: 0; margin-bottom: -1.5px; }
+.sub a[aria-current="page"] { color: var(--ink); font-weight: 700; background: var(--sheet); border-color: var(--grid); }
+
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.75rem; }
+.word {
+  background: var(--sheet); border: 1px solid var(--grid-soft); border-radius: 4px; padding: 0.8rem 0.75rem 0.7rem;
+  display: grid; gap: 0.35rem; justify-items: start; text-align: left; position: relative; width: 100%;
+}
+.word:hover { border-color: var(--grid); }
+.word .tian { --s: 50px; }
+.word .tian.n3 { --s: 44px; } .word .tian.n4 { --s: 34px; }
+.word .py { font-size: 1.05rem; white-space: normal; }
+.word .hu { font-size: 0.95rem; line-height: 1.35; }
+.word .say { position: absolute; top: 0.6rem; right: 0.6rem; width: 2.1rem; height: 2.1rem; }
+.word .lvl { position: absolute; bottom: 0.6rem; right: 0.6rem; display: flex; gap: 2px; }
+.word .lvl i { width: 5px; height: 5px; border: 1px solid var(--grid); border-radius: 50%; }
+.word .lvl i.on { background: var(--grid); }
+
+.note { background: var(--sheet); border-left: 4px solid var(--grid); padding: 1rem 1.1rem; }
+.note h3 { margin-bottom: 0.35rem; }
+.note p { max-width: 38rem; }
+.ex {
+  display: inline-flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap;
+  border: 0; border-bottom: 1.5px dashed var(--grid); background: var(--grid-wash);
+  padding: 0.05rem 0.4rem; border-radius: 3px 3px 0 0; text-align: left; line-height: 1.5;
+}
+.ex:hover { background: var(--marker); }
+.ex .zh { font-family: var(--kai); font-size: 1.25em; line-height: 1.2; }
+.ex .py { white-space: normal; }
+.ex .hu { color: var(--pencil); font-size: 0.92em; }
+
+.talk { display: grid; gap: 0.6rem; }
+.line {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start;
+  background: var(--sheet); border: 1px solid var(--grid-soft); border-radius: 4px; padding: 0.7rem 0.85rem; max-width: 34rem;
+}
+.line.b { margin-left: auto; background: var(--grid-wash); border-color: var(--grid-soft); }
+.line.b, .line.a { width: min(100%, 30rem); }
+.line .zh { font-family: var(--kai); font-size: 1.6rem; line-height: 1.25; }
+.line .hu { color: var(--pencil); font-size: 0.95rem; }
+.line .py { white-space: normal; }
+
+/* ---------- feladatok ---------- */
+.quiz { scroll-margin-top: 4.5rem; background: var(--sheet); border: 1.5px solid var(--grid); padding: 1.25rem; }
+.quiz-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+.quiz-top .bar { flex: 1; max-width: none; margin: 0; height: 6px; }
+.quiz-top button { border: 0; background: none; color: var(--pencil); text-decoration: underline; padding: 0; }
+.ask { font-size: 0.95rem; color: var(--pencil); margin-bottom: 0.75rem; }
+.prompt { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; min-height: 5rem; }
+.prompt .tian { --s: 76px; }
+.prompt .tian.n3 { --s: 64px; } .prompt .tian.n4 { --s: 52px; }
+.prompt .py { font-size: 1.3rem; }
+.prompt .hu-big { font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
+.opts { display: grid; gap: 0.55rem; }
+.opts.two { grid-template-columns: 1fr 1fr; }
+.opt {
+  display: flex; align-items: center; gap: 0.75rem; text-align: left; width: 100%;
+  background: var(--sheet); border: 1.5px solid var(--grid-soft); border-radius: 6px; padding: 0.7rem 0.85rem; min-height: 3.2rem;
+}
+.opt:hover:not([disabled]) { border-color: var(--grid); background: var(--grid-wash); }
+.opt kbd { font: inherit; font-size: 0.8rem; color: var(--pencil); border: 1px solid var(--grid-soft); border-radius: 3px; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; flex: none; }
+.opt .zh { font-family: var(--kai); font-size: 1.7rem; line-height: 1.15; }
+.opt .py { font-size: 1.15rem; white-space: normal; }
+.opt.right { border-color: var(--grid); background: var(--grid-wash); box-shadow: inset 4px 0 0 var(--grid); }
+.opt.wrong { border-color: var(--red); background: var(--red-wash); box-shadow: inset 4px 0 0 var(--red); }
+.opt[disabled] { cursor: default; color: inherit; }
+@media (hover: none) { .opt kbd { display: none; } }
+
+.tiles { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 3.6rem; align-items: center; }
+.tiles.answer { border-bottom: 1.5px solid var(--grid); padding-bottom: 0.6rem; margin-bottom: 0.9rem; }
+.tile { border: 1.5px solid var(--grid); background: var(--sheet); border-radius: 4px; padding: 0.3rem 0.6rem; display: grid; justify-items: center; line-height: 1.2; }
+.tile .zh { font-family: var(--kai); font-size: 1.6rem; }
+.tile .py { font-size: 0.82rem; }
+.tile:hover { background: var(--marker); }
+.tile.used { visibility: hidden; }
+.type-in { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.type-in input { flex: 1; min-width: 12rem; border: 1.5px solid var(--grid); border-radius: 6px; padding: 0.6rem 0.8rem; font-size: 1.15rem; background: var(--sheet); }
+
+.verdict { scroll-margin-bottom: 6.5rem; margin-top: 1.1rem; padding: 0.9rem 1rem; border-left: 4px solid var(--grid); background: var(--grid-wash); display: grid; gap: 0.6rem; }
+.verdict.bad { border-color: var(--red); background: var(--red-wash); }
+.verdict.half { border-color: var(--t3); background: #fdf3df; }
+.verdict .ans { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.verdict .ans .zh { font-family: var(--kai); font-size: 1.7rem; line-height: 1.2; }
+.result { text-align: center; display: grid; gap: 1rem; justify-items: center; padding: 1rem 0; }
+.result .score { font-size: 3rem; font-weight: 700; line-height: 1; }
+.miss { list-style: none; padding: 0; margin: 0; text-align: left; width: 100%; border-top: 1px dashed var(--grid-soft); }
+.miss li { padding: 0.5rem 0; border-bottom: 1px dashed var(--grid-soft); display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+.miss .zh { font-family: var(--kai); font-size: 1.4rem; }
+
+/* ---------- szókártya (ismétlés) ---------- */
+.card { background: var(--sheet); border: 1.5px solid var(--grid); padding: 2rem 1.25rem; display: grid; gap: 1.1rem; justify-items: center; text-align: center; min-height: 19rem; align-content: center; }
+.card .tian { --s: 96px; }
+.card .tian.n3 { --s: 80px; } .card .tian.n4 { --s: 62px; }
+.card .py { font-size: 1.5rem; }
+.card .hu { font-size: 1.25rem; font-weight: 700; }
+
+/* ---------- kiejtés ---------- */
+.tones { display: grid; gap: 0.75rem; }
+.tone { background: var(--sheet); border: 1px solid var(--grid-soft); border-radius: 4px; padding: 0.9rem 1rem; display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+.contour { display: inline-block; width: 64px; height: 48px; flex: none; }
+.contour svg { display: block; }
+.tone .big { font-size: 1.6rem; line-height: 1.1; }
+.tone .big .zh { font-family: var(--kai); font-size: 1.9rem; margin-right: 0.5rem; }
+.table { background: var(--sheet); border: 1.5px solid var(--grid); }
+.table > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.85rem 1rem; }
+.table > div + div { border-top: 1px dashed var(--grid-soft); }
+.table .k { font-size: 1.35rem; font-weight: 700; line-height: 1.3; color: var(--grid); word-spacing: 0.1em; }
+.table .exs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+@media (max-width: 30rem) { .table > div { grid-template-columns: 1fr; gap: 0.25rem; } }
+.tone-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+.tone-opts .opt { justify-content: center; flex-direction: column; gap: 0.2rem; padding: 0.6rem; }
+@media (min-width: 34rem) { .tone-opts { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- szótár ---------- */
+.search { width: 100%; border: 1.5px solid var(--grid); border-radius: 6px; padding: 0.7rem 0.9rem; font-size: 1.1rem; background: var(--sheet); }
+.dict { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 1.5px solid var(--grid); }
+.dict li + li { border-top: 1px dashed var(--grid-soft); }
+.dict button { width: 100%; border: 0; background: none; text-align: left; display: grid; grid-template-columns: 6.5rem 1fr auto; gap: 0.75rem; align-items: baseline; padding: 0.6rem 1rem; }
+.dict button:hover { background: var(--grid-wash); }
+.dict .zh { font-family: var(--kai); font-size: 1.5rem; line-height: 1.2; }
+.dict .py { white-space: normal; display: block; }
+.dict .l { font-size: 0.8rem; color: var(--pencil); }
+@media (max-width: 30rem) { .dict button { grid-template-columns: 5rem 1fr; } .dict .l { display: none; } }
+
+/* ---------- szó részletei (ablak) ---------- */
+dialog { border: 1.5px solid var(--grid); border-radius: 0; padding: 0; width: min(34rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem); background: var(--sheet); color: var(--ink); }
+dialog::backdrop { background: rgba(24, 33, 43, 0.45); }
+.dlg { padding: 1.25rem; display: grid; gap: 1rem; }
+.dlg-top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.dlg-top .py { font-size: 1.5rem; white-space: normal; }
+.close { border: 1.5px solid var(--grid-soft); background: var(--sheet); border-radius: 50%; width: 2.3rem; height: 2.3rem; font-size: 1.2rem; line-height: 1; flex: none; }
+.writers { display: flex; flex-wrap: wrap; }
+.writer {
+  width: 132px; height: 132px; border: 1.5px solid var(--grid); margin: 0 -1.5px -1.5px 0; display: grid; place-items: center;
+  font: 400 92px/1 var(--kai);
+  background:
+    repeating-linear-gradient(90deg, var(--grid-soft) 0 4px, transparent 4px 8px) center / 100% 1px no-repeat,
+    repeating-linear-gradient(0deg, var(--grid-soft) 0 4px, transparent 4px 8px) center / 1px 100% no-repeat,
+    var(--sheet);
+  touch-action: none;
+}
+.writer.n4 { width: 108px; height: 108px; font-size: 74px; }
+.writer.active { box-shadow: inset 0 0 0 3px var(--marker); }
+
+/* ---------- beállítások ---------- */
+.field { background: var(--sheet); border: 1px solid var(--grid-soft); border-radius: 4px; padding: 1rem; display: grid; gap: 0.6rem; }
+.field label { font-weight: 700; }
+.field select, .field input[type="range"] { max-width: 22rem; width: 100%; }
+.field input[type="range"] { accent-color: var(--grid); }
+.field select { border: 1.5px solid var(--grid); border-radius: 6px; padding: 0.5rem; background: var(--sheet); }
+.check { display: flex; gap: 0.6rem; align-items: center; font-weight: 400 !important; }
+.check input { width: 1.2rem; height: 1.2rem; accent-color: var(--grid); }
+.empty { background: var(--sheet); border: 1.5px dashed var(--grid); padding: 2rem 1.25rem; display: grid; gap: 0.9rem; justify-items: start; }
+footer.foot { max-width: var(--w); margin: 0 auto; padding: 0 1rem 1rem; font-size: 0.85rem; color: var(--pencil); }
+
+/* szókártya: a kattintható rész és a hanggomb külön gomb */
+.word .open { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 0.35rem; justify-items: start; width: 100%; padding-right: 0.2rem; }
+.word .open:focus-visible { outline: 3px solid var(--t1); outline-offset: 4px; }
+.word .open .py { padding-right: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 30rem) { .sub a { padding: 0.5rem 0.55rem; font-size: 0.9rem; } }
+
+/* ---------- információ ---------- */
+.info-btn {
+  margin-left: auto; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; padding: 0;
+  border: 0; background: none; color: var(--grid); display: grid; place-items: center; position: relative; z-index: 22;
+}
+.info-btn:hover { background: var(--grid-wash); }
+.info-btn svg { width: 1.7rem; height: 1.7rem; }
+.credits { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; }
+.credits dt { color: var(--pencil); }
+.credits dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+.credits dd a { font-weight: 400; user-select: auto; }
