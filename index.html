@@ -138,7 +138,7 @@ dt{font-size:15px;line-height:1.4;color:var(--soft)}
 
 <style>
 .info{padding:clamp(56px,8vw,96px) 0}
-.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:start}
+.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
 .info p{margin-top:18px;font-size:18px;color:#d3e4d9}
 .ways{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .ways li{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
@@ -149,10 +149,8 @@ footer{border-top:1px solid #143421;padding:28px 0;color:var(--soft);font-size:1
 @media(max-width:460px){.ways li{flex-wrap:wrap}.ways div{flex-basis:100%}.ways .btn{width:100%}}
 </style>
 <section class="info" id="info"><div class="wrap">
-  <div><h2 data-en="Info and support">Infó és támogatás</h2><p data-en="If you would like to support my work with a donation, you can do so in the following ways:">Amennyiben támogatnád adománnyal a munkámat, a következő módokon teheted meg:</p></div>
+  <div><h2 data-en="Info">Infó</h2><p data-en="Follow me on X for news about my games and apps.">A játékaimmal és alkalmazásaimmal kapcsolatos hírekért kövess az X-en.</p></div>
   <ul class="ways">
-    <li><div><small>PayPal</small><strong>csdani8507@gmail.com</strong></div><button class="btn" type="button" data-copy="csdani8507@gmail.com" data-en="Copy">Másolás</button></li>
-    <li><div><small>Revolut</small><strong>@csik_d</strong></div><button class="btn" type="button" data-copy="@csik_d" data-en="Copy">Másolás</button></li>
     <li><div><small data-en="X profile">X profil</small><strong>@pol_apost</strong></div><a class="btn" href="https://x.com/pol_apost" target="_blank" rel="noopener" data-en="Open">Megnyitás</a></li>
   </ul>
 </div></section>
@@ -186,14 +184,6 @@ footer{border-top:1px solid #143421;padding:28px 0;color:var(--soft);font-size:1
   function open(hash) { const n = names.indexOf(hash.slice(1)); if (n < 0) return false; pick(n); document.getElementById('munkak').scrollIntoView(); return true; }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { if (open(a.hash)) { e.preventDefault(); history.replaceState(null, '', a.hash); } }));
   addEventListener('hashchange', () => open(location.hash)); open(location.hash);
-
-  // --- Copy buttons ---
-  $$('[data-copy]').forEach(b => b.onclick = async () => {
-    const hu = root.lang === 'hu'; let ok = true;
-    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { ok = false; getSelection().selectAllChildren(b.parentElement.querySelector('strong')); }
-    b.textContent = ok ? (hu ? 'Kimásolva' : 'Copied') : (hu ? 'Kijelölve' : 'Selected');
-    setTimeout(() => b.textContent = root.lang === 'hu' ? 'Másolás' : 'Copy', 1800);
-  });
 }
 </script>
 </body>

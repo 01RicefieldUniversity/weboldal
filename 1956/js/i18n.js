@@ -13,7 +13,6 @@ ${l[6]}: Csík Dániel
 ${l[7]}: Fable 5.2
 
 ${l[8]}
-PayPal: csdani8507@gmail.com
 Revolut: @csik_d
 
 ${l[9]}: https://x.com/pol_apost`;
