@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Csík Dániel – böngészős játékok és alkalmazások</title>
-<meta name="description" content="Csík Dániel böngészőben futtatható játékai és alkalmazásai. 1956 – A Pincében és a Barikádon stratégiai játék és kínai nyelvlecke magyaroknak, telepítés nélkül.">
+<title>Csík App – ingyenes oktató programok és játékok</title>
+<meta name="description" content="Böngészőben futtatható oktató programok és játékok, ingyen. 1956 – A Pincében és a Barikádon stratégiai játék és kínai nyelvlecke magyaroknak, telepítés nélkül.">
 <meta name="theme-color" content="#06120b">
 <link rel="canonical" href="https://csik.app/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://csik.app/">
-<meta property="og:title" content="Csík Dániel – böngészős játékok és alkalmazások">
-<meta property="og:description" content="1956 – A Pincében és a Barikádon: stratégiai játék a böngésződben, telepítés nélkül.">
+<meta property="og:title" content="Csík App – ingyenes oktató programok és játékok">
+<meta property="og:description" content="Böngészőben futtatható oktató programok és játékok, ingyen.">
 <meta property="og:image" content="https://csik.app/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -41,8 +41,7 @@ img{display:block;max-width:100%;height:auto}a{color:inherit}
 <style>
 header{position:sticky;top:0;z-index:9;background:#06120bf2;border-bottom:1px solid #143421}
 header .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
-.logo{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:22px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
-.logo img{width:38px;height:38px}.logo b{color:var(--green)}
+.logo{margin-right:auto}.logo img{width:auto;height:50px}
 nav{display:flex;gap:4px}nav a{padding:10px 13px;border-radius:10px;font-size:16px;font-weight:500;text-decoration:none;color:#dcebe1}nav a:hover{background:#11301d;color:#fff}
 #lang{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #2b5c3d;border-radius:12px;background:#10281a;color:#8fa898;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
 #lang:hover{border-color:var(--green)}#lang svg{width:20px;height:20px;color:var(--green)}
@@ -50,7 +49,7 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
 @media(max-width:760px){html{scroll-padding-top:124px}header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}nav{order:3;width:100%;justify-content:space-between;padding-bottom:4px}nav a{padding:10px 8px}}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#top"><img src="assets/favicon.svg" alt="" width="38" height="38"><span>csik<b>.app</b></span></a>
+  <a class="logo" href="#top"><img src="assets/logo.svg" alt="Csík App" width="117" height="48"></a>
   <nav aria-label="Menü" data-en-aria="Menu"><a href="#jatekok" data-en="Games">Játékok</a><a href="#alkalmazasok" data-en="Apps">Alkalmazások</a><a href="#info" data-en="Info">Infó</a></nav>
   <button id="lang" type="button" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19M12 2.5c-6 6-6 13 0 19"/></svg><span class="hu">HU</span><span class="en">EN</span></button>
 </div></header>
@@ -59,9 +58,10 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
 <style>
 .hero{background:radial-gradient(60% 80% at 78% 35%,#0f4526 0,#0a2414 45%,transparent 75%),linear-gradient(#ffffff06 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/44px 44px;padding:clamp(44px,7vw,88px) 0 clamp(56px,7vw,90px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,62px);font-weight:800}
-.hero h1 span{display:block;margin-top:10px;font-size:.52em;line-height:1.2;color:var(--green)}
-.hero p{margin:24px 0 32px;max-width:34em;font-size:19px;color:#d3e4d9}
+.hero h1{display:flex;align-items:center;gap:clamp(14px,2vw,22px);font-size:clamp(46px,6.4vw,74px);font-weight:800}
+.hero h1 img{width:auto;height:1.55em}.hero h1 b{font-weight:inherit;color:#ff6a13}
+.hero p{margin:14px 0 32px;max-width:34em;font-size:19px;color:#d3e4d9}
+.hero .lead{margin:26px 0 0;font-size:clamp(22px,2.5vw,27px);line-height:1.35;font-weight:700;color:#fff;text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 .scene{position:relative;border:1px solid #27603b;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 30px 80px #000a}
 .scene img{width:100%}
@@ -70,8 +70,9 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
 </style>
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Csík Dániel <span data-en="Games and apps that run in your browser">Játékok és alkalmazások a böngésződben</span></h1>
-    <p data-en="I’m Dániel Csík. I was born in 1985 and live in Hungary. I develop games and applications that run in the browser, using innovative solutions.">Csík Dániel vagyok, Magyarországon élek, 1985-ben születtem. Böngészőben futtatható játékok és alkalmazások fejlesztésével foglalkozom, innovatív megoldások révén.</p>
+    <h1><img src="assets/logo-jel.svg" alt="" width="610" height="650"><span><b>Csík</b> App</span></h1>
+    <p class="lead" data-en="Free educational programs and games that run in your browser.">Böngészőben futtatható oktató programok és játékok, ingyen.</p>
+    <p data-en="On this website you’ll find the applications I’ve developed myself.">A weboldalon a saját fejlesztésű alkalmazásaimat találod.</p>
     <div class="cta"><a class="btn main" href="1956/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Play 1956">Az 1956 indítása</span></a><a class="btn" href="#jatekok" data-en="About the game">A játék ismertetője</a></div>
   </div>
   <a class="scene" href="1956/" aria-label="Az 1956 – A Pincében és a Barikádon indítása" data-en-aria="Play 1956 – In the Cellar and on the Barricade"><img src="assets/jatek-varos.webp" width="1200" height="675" alt="Képernyőkép a játékból: budapesti bérházak, körút és piac felülnézetből" data-en-alt="Screenshot from the game: Budapest tenements, a boulevard and a market seen from above"><span class="pill" data-en="Playable now">Már játszható</span></a>
@@ -163,7 +164,7 @@ dt{font-size:15px;line-height:1.4;color:var(--soft)}
 .ways li{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .ways div{flex:1}.ways small{display:block;font-size:15px;color:var(--soft)}.ways strong{font-size:18px;overflow-wrap:anywhere}
 .ways .btn{min-height:46px;padding:0 18px;font:700 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
-footer{border-top:1px solid #143421;padding:28px 0;color:var(--soft);font-size:15px}
+footer{border-top:1px solid #143421;padding:36px 0;color:var(--soft);font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between}footer p{max-width:44em;font-size:17px;color:#d3e4d9}
 @media(max-width:820px){.info .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.ways li{flex-wrap:wrap}.ways div{flex-basis:100%}.ways .btn{width:100%}}
 </style>
@@ -174,7 +175,10 @@ footer{border-top:1px solid #143421;padding:28px 0;color:var(--soft);font-size:1
   </ul>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 Csík Dániel</div></footer>
+<footer><div class="wrap">
+  <p data-en="I’m Dániel Csík. I was born in 1985 and live in Hungary. I develop games and applications that run in the browser, using innovative solutions.">Csík Dániel vagyok, Magyarországon élek, 1985-ben születtem. Böngészőben futtatható játékok és alkalmazások fejlesztésével foglalkozom, innovatív megoldások révén.</p>
+  <div>© 2026 Csík Dániel</div>
+</div></footer>
 
 <script>
 {
@@ -183,7 +187,7 @@ footer{border-top:1px solid #143421;padding:28px 0;color:var(--soft);font-size:1
   // --- Language: Hungarian is in the HTML, English in the data-en* attributes ---
   const parts = [['data-en', null], ['data-en-alt', 'alt'], ['data-en-aria', 'aria-label']];
   const items = parts.flatMap(([src, attr]) => $$(`[${src}]`).map(el => ({ el, attr, en: el.getAttribute(src), hu: attr ? el.getAttribute(attr) : el.textContent })));
-  const titles = { hu: document.title, en: 'Dániel Csík – browser games and apps' };
+  const titles = { hu: document.title, en: 'Csík App – free educational programs and games' };
   const langBtn = document.getElementById('lang');
   function setLang(l) {
     root.lang = l; document.title = titles[l];
