@@ -88,7 +88,11 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
 [role=tab]:hover{border-color:var(--green)}
 [role=tab][aria-selected=true]{background:linear-gradient(135deg,#14532d,#166534);border-color:var(--green);color:#fff}
 [role=tab] .pill{letter-spacing:0}
-.game{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--card)}
+.game{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--card)}.game+.game{margin-top:32px}
+.game.tall{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.game.tall .cover{aspect-ratio:auto;height:100%;min-height:0;object-fit:contain;object-position:50% 50%;background:linear-gradient(#463853 50%,#eef0f3 50%)}
+.game.tall .body{grid-template-columns:minmax(0,1fr)}.game.tall .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game.tall dl{grid-column:1/-1}
 .cover{aspect-ratio:21/9;width:100%;object-fit:cover;object-position:50% 72%}.cover.mid{object-position:50% 50%}
 .body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(24px,4vw,48px)}
 .body h2{margin-bottom:20px}.body p+p{margin-top:16px}.body p{color:#d3e4d9;max-width:38em}
@@ -99,7 +103,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-to
 dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:24px clamp(16px,2.5vw,32px)}dl div+div{border-left:1px solid var(--line)}
 dd{margin:0;font-size:34px;font-weight:800;line-height:1.15;color:var(--green)}dl>div:nth-child(3) dd{color:var(--amber)}dl>div:nth-child(4) dd{color:var(--blue)}
 dt{font-size:15px;line-height:1.4;color:var(--soft)}
-@media(max-width:820px){.body{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/9}dl{grid-template-columns:repeat(2,minmax(0,1fr))}dl div:nth-child(3){border-left:0}dl div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:820px){.game.tall{display:block}.game.tall .cover{aspect-ratio:4/5;height:auto}.body{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/9}dl{grid-template-columns:repeat(2,minmax(0,1fr))}dl div:nth-child(3){border-left:0}dl div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:560px){[role=tablist]{gap:10px}[role=tab]{padding:16px;flex-direction:column;align-items:flex-start;justify-content:flex-start;font-size:18px}[role=tab] .pill{font-size:13px;padding:4px 10px}.cta .btn{width:100%}}
 </style>
 <section class="work" id="munkak"><div class="wrap">
@@ -134,6 +138,28 @@ dt{font-size:15px;line-height:1.4;color:var(--soft)}
   </div>
 
   <div role="tabpanel" id="p-alkalmazasok" aria-labelledby="tab-alkalmazasok" hidden>
+    <article class="game tall">
+      <img class="cover" src="assets/manysi-borito.webp" width="1080" height="1350" loading="lazy" alt="Rajz: magyar fiú sólyommal és manysi lány rénszarvassal köszön egymásnak a havas tájban. Felirat: Magyar-Manysi kezdő nyelvlecke" data-en-alt="Drawing: a Hungarian boy with a falcon and a Mansi girl with a reindeer greet each other in a snowy landscape. Caption: Hungarian–Mansi beginner’s language course">
+      <div class="body">
+        <div>
+          <h2 data-en="Hungarian–Mansi beginner’s course">Magyar–manysi kezdő nyelvlecke</h2>
+          <p data-en="Mansi is one of the closest relatives of Hungarian, spoken in Western Siberia. This beginner’s course starts with the Mansi Cyrillic alphabet, then shows how many everyday words the two languages still share: хӯл – hal (fish), ка̄т – kéz (hand), вит – víz (water).">A manysi a magyar egyik legközelebbi rokon nyelve, Nyugat-Szibériában beszélik. A kezdő nyelvlecke a manysi cirill ábécével indul, aztán megmutatja, mennyi hétköznapi szó közös máig a két nyelvben: хӯл – hal, ка̄т – kéz, вит – víz.</p>
+          <p data-en="Eight lessons that can be opened in any order: alphabet, cognates, numbers, the dual number, family, verbs, nature and a short conversation. Each lesson ends with multiple-choice exercises.">Nyolc lecke, bármilyen sorrendben megnyitható: ábécé, rokon szavak, számok, kettes szám, család, igék, természet és egy rövid párbeszéd. Minden lecke végén feleletválasztós gyakorlás vár.</p>
+          <p class="note" data-en="The app’s interface is in Hungarian. It works on phones and computers without installation, and your progress is saved in your browser. There is no audio; the word forms come from open linguistic sources and have not yet been reviewed by a linguist.">Telefonon és számítógépen is használható, telepíteni nem kell, a haladásodat a böngésződ menti. Felolvasás nincs benne; a szóalakok nyílt nyelvészeti forrásokból származnak, nyelvész még nem lektorálta őket.</p>
+          <div class="cta"><a class="btn main" href="manysi/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Open the app">Alkalmazás megnyitása</span></a></div>
+        </div>
+        <div class="shots">
+          <img src="assets/manysi-betuk.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: betűkártyák a „Hamis barátok” csoportból" data-en-alt="Screenshot: letter cards from the “False friends” group">
+          <img src="assets/manysi-kviz.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: feladat a rokon szavak leckéjéből" data-en-alt="Screenshot: an exercise from the cognates lesson">
+        </div>
+      </div>
+      <dl>
+        <div><dt data-en="lessons">lecke</dt><dd>8</dd></div>
+        <div><dt data-en="letter cards">betűkártya</dt><dd>50</dd></div>
+        <div><dt data-en="words and phrases">szó és kifejezés</dt><dd>167</dd></div>
+        <div><dt data-en="exercise types">feladattípus</dt><dd>6</dd></div>
+      </dl>
+    </article>
     <article class="game">
       <img class="cover mid" src="assets/kinai-borito.svg" width="1600" height="686" loading="lazy" alt="Kínai írásjegyek gyakorlónégyzetekben: nǐ hǎo (szia) és xièxie (köszönöm)" data-en-alt="Chinese characters in practice squares: nǐ hǎo (hello) and xièxie (thank you)">
       <div class="body">
