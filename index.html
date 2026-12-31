@@ -53,7 +53,7 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="assets/logo.svg" alt="Csík App" width="117" height="48"></a>
-  <nav aria-label="Menü" data-en-aria="Menu"><a href="#jatekok" data-en="Games">Játékok</a><a href="#alkalmazasok" data-en="Apps">Alkalmazások</a><a href="#info" data-en="Info">Infó</a></nav>
+  <nav aria-label="Menü" data-en-aria="Menu"><a href="#jatekok" data-en="Games">Játékok</a><a href="#oktatas" data-en="Learning">Oktatás</a><a href="#info" data-en="Info">Infó</a></nav>
   <button id="lang" type="button" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19M12 2.5c-6 6-6 13 0 19"/></svg><span class="hu">HU</span><span class="en">EN</span></button>
 </div></header>
 
@@ -80,111 +80,57 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
   </div>
   <div class="doors">
     <a href="#jatekok"><img src="assets/ikon-jatekok.svg" width="400" height="320" alt=""><strong data-en="Games">Játékok</strong><span data-en="Play in your browser">Játssz a böngésződben</span></a>
-    <a href="#alkalmazasok"><img src="assets/ikon-oktatas.svg" width="400" height="320" alt=""><strong data-en="Learning">Oktatás</strong><span data-en="Language courses for beginners">Kezdő nyelvleckék</span></a>
+    <a href="#oktatas"><img src="assets/ikon-oktatas.svg" width="400" height="320" alt=""><strong data-en="Learning">Oktatás</strong><span data-en="Language courses for beginners">Kezdő nyelvleckék</span></a>
   </div>
 </div></section>
 
 <style>
-.work{padding:clamp(56px,8vw,96px) 0;background:var(--bg2);border-block:1px solid #143421}
-[role=tablist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
-[role=tab]{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--soft);font:800 clamp(20px,3vw,28px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:.2s}
-[role=tab]:hover{border-color:var(--green)}
-[role=tab][aria-selected=true]{background:linear-gradient(135deg,#14532d,#166534);border-color:var(--green);color:#fff}
-[role=tab] .pill{letter-spacing:0}
-.game{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--card)}.game+.game{margin-top:32px}
-.game.tall{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.game.tall .cover{aspect-ratio:auto;height:100%;min-height:0;object-fit:contain;object-position:50% 50%;background:linear-gradient(#463853 50%,#eef0f3 50%)}
-.game.tall .body{grid-template-columns:minmax(0,1fr)}.game.tall .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
-.game.tall dl{grid-column:1/-1}
-.cover{aspect-ratio:21/9;width:100%;object-fit:cover;object-position:50% 72%}.cover.mid{object-position:50% 50%}
-.body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(24px,4vw,48px)}
-.body h2{margin-bottom:20px}.body p+p{margin-top:16px}.body p{color:#d3e4d9;max-width:38em}
-.body .note{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px}
-.body .cta{margin-top:28px}
-.shots{display:grid;gap:14px;align-content:start}.shots img{border-radius:16px;border:1px solid var(--line);width:100%}
-dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line)}
-dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:24px clamp(16px,2.5vw,32px)}dl div+div{border-left:1px solid var(--line)}
-dd{margin:0;font-size:34px;font-weight:800;line-height:1.15;color:var(--green)}dl>div:nth-child(3) dd{color:var(--amber)}dl>div:nth-child(4) dd{color:var(--blue)}
-dt{font-size:15px;line-height:1.4;color:var(--soft)}
-@media(max-width:820px){.game.tall{display:block}.game.tall .cover{aspect-ratio:4/5;height:auto}.body{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/9}dl{grid-template-columns:repeat(2,minmax(0,1fr))}dl div:nth-child(3){border-left:0}dl div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:560px){[role=tablist]{gap:10px}[role=tab]{padding:16px;flex-direction:column;align-items:flex-start;justify-content:flex-start;font-size:18px}[role=tab] .pill{font-size:13px;padding:4px 10px}.cta .btn{width:100%}}
+.work{padding:clamp(52px,7vw,84px) 0;border-top:1px solid #143421;background:var(--bg2)}.work+.work{background:var(--bg)}
+.work h2{margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);transition:.2s}.card:hover{border-color:#3b8a58}
+.pic{display:block;overflow:hidden}.pic img{width:100%;aspect-ratio:1200/630;object-fit:cover;transition:.4s}.card:hover .pic img{transform:scale(1.03)}
+.txt{display:flex;flex-direction:column;flex:1;padding:clamp(20px,2.6vw,32px)}
+.txt small{font-size:15px;font-weight:600;color:var(--green)}.txt h3{margin-top:6px;font-size:clamp(23px,2.6vw,30px);font-weight:800}.txt p{margin:12px 0 24px;color:#d3e4d9}.txt .cta{margin-top:auto}
+.btn{color:var(--ink);font-family:inherit;font-size:17px;cursor:pointer}
+@media(min-width:821px){.card:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.card:only-child .pic img{height:100%}.card:only-child .txt{justify-content:center}.card:only-child .cta{margin-top:0}}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="work" id="munkak"><div class="wrap">
-  <div role="tablist" aria-label="Válassz" data-en-aria="Choose">
-    <button role="tab" id="tab-jatekok" aria-controls="p-jatekok" aria-selected="true"><span data-en="Games">Játékok</span><span class="pill" data-en="Playable now">Már játszható</span></button>
-    <button role="tab" id="tab-alkalmazasok" aria-controls="p-alkalmazasok" aria-selected="false" tabindex="-1"><span data-en="Apps">Alkalmazások</span><span class="pill" data-en="Available now">Már elérhető</span></button>
+<section class="work" id="jatekok"><div class="wrap">
+  <h2 data-en="Games">Játékok</h2>
+  <div class="cards">
+      <article class="card">
+        <a class="pic" href="1956/" tabindex="-1" aria-hidden="true"><img src="assets/og-1956.jpg" width="1200" height="630" loading="lazy" alt=""></a>
+        <div class="txt">
+          <small data-en="Strategy game · in 5 languages">Stratégiai játék · 5 nyelven</small>
+          <h3 data-en="1956 – In the Cellar and on the Barricade">1956 – A Pincében és a Barikádon</h3>
+          <p data-en="Organise the civil defence of a Budapest district and prepare for the attack of 4 November. Best played on a computer with a mouse.">Szervezd meg egy budapesti kerület polgári védelmét, és készülj fel a november 4-i támadásra. Számítógépen, egérrel a legjobb.</p>
+          <div class="cta"><a class="btn main" href="1956/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Start the game">Játék indítása</span></a><button class="btn" type="button" data-open="d-1956" data-en="Details">Részletek</button></div>
+        </div>
+      </article>
   </div>
-
-  <div role="tabpanel" id="p-jatekok" aria-labelledby="tab-jatekok">
-    <article class="game">
-      <img class="cover" src="assets/1956-borito.webp" width="1600" height="900" loading="lazy" alt="Festett illusztráció: nemzetőrök barikádnál, lyukas zászló és sárga villamos egy budapesti utcán" data-en-alt="Painted illustration: National Guards at a barricade, a flag with a hole and a yellow tram on a Budapest street">
-      <div class="body">
-        <div>
-          <h2 data-en="1956 – In the Cellar and on the Barricade">1956 – A Pincében és a Barikádon</h2>
-          <p data-en="Budapest, after 23 October 1956. The Revolution has driven out the Communist leadership and the Soviet army has begun to withdraw, but uncertainty is great. Are the Soviets really leaving, or are they preparing a counter-attack?">Budapest, 1956. október 23. után. A forradalom elűzte a kommunista vezetést, és a szovjet hadsereg is elkezdett kivonulni, ám nagy a bizonytalanság. Tényleg elmennek, vagy nagy ellentámadásra készülnek?</p>
-          <p data-en="Your task is to organise civil defence in one district of the city. Set up shelters, supply the residents with food and medicine, recruit National Guards, and prepare for the attack of 4 November. Keep hope alive among the civilians, because your decisions may have irreversible consequences.">A feladatod, hogy a város egyik kerületében megszervezd a polgári védelmet. Alakíts ki óvóhelyeket, lásd el a lakókat élelmiszerrel és gyógyszerrel, toborozz nemzetőröket, és készülj fel a november 4-i támadásra. Tartsd életben a reményt a civilekben, mert a döntéseidnek visszafordíthatatlan következményei lehetnek.</p>
-          <p class="note" data-en="Based on real historical events, but set in a fictional location with a fictional storyline. Best played on a computer with a mouse. No installation needed, and your progress is saved in your browser.">Valódi történelmi eseményen alapul, de fiktív helyszínen és történettel játszódik. Számítógépen, egérrel a legjobb. Telepíteni nem kell, az állást a böngésződ menti.</p>
-          <div class="cta"><a class="btn main" href="1956/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Start the game">Játék indítása</span></a></div>
+</div></section>
+<section class="work" id="oktatas"><div class="wrap" id="alkalmazasok">
+  <h2 data-en="Learning">Oktatás</h2>
+  <div class="cards">
+      <article class="card">
+        <a class="pic" href="manysi/" tabindex="-1" aria-hidden="true"><img src="assets/kartya-manysi.webp" width="1200" height="630" loading="lazy" alt=""></a>
+        <div class="txt">
+          <small data-en="Language course · 8 lessons">Nyelvlecke · 8 lecke</small>
+          <h3 data-en="Hungarian–Mansi beginner’s course">Magyar–manysi kezdő nyelvlecke</h3>
+          <p data-en="Discover one of the closest relatives of Hungarian: the Cyrillic alphabet, shared words, numbers and a short conversation.">Ismerd meg a magyar egyik legközelebbi rokon nyelvét: cirill ábécé, közös szavak, számok és egy rövid párbeszéd.</p>
+          <div class="cta"><a class="btn main" href="manysi/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Open the course">Lecke megnyitása</span></a><button class="btn" type="button" data-open="d-manysi" data-en="Details">Részletek</button></div>
         </div>
-        <div class="shots">
-          <img src="assets/jatek-ter.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a Nemzetőrség épülete és a piac" data-en-alt="Screenshot: the National Guard building and the market">
-          <img src="assets/jatek-korut.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a körút, a bérházak és a pályaudvar" data-en-alt="Screenshot: the boulevard, the tenements and the railway station">
+      </article>
+      <article class="card">
+        <a class="pic" href="kinai/" tabindex="-1" aria-hidden="true"><img src="assets/og-kinai.jpg" width="1200" height="630" loading="lazy" alt=""></a>
+        <div class="txt">
+          <small data-en="Language course · 12 lessons">Nyelvlecke · 12 lecke</small>
+          <h3 data-en="Nǐ hǎo! Chinese for Hungarians">Nǐ hǎo! Kínai nyelv magyaroknak</h3>
+          <p data-en="Beginner’s Chinese from the first greeting to the first conversation, with characters, pronunciation and stroke order.">Kezdő kínai az első köszönéstől az első beszélgetésig, írásjegyekkel, kiejtéssel és vonássorrenddel.</p>
+          <div class="cta"><a class="btn main" href="kinai/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Open the course">Lecke megnyitása</span></a><button class="btn" type="button" data-open="d-kinai" data-en="Details">Részletek</button></div>
         </div>
-      </div>
-      <dl>
-        <div><dt data-en="days, from 1 to 4 November">nap, november 1-jétől 4-ig</dt><dd>4</dd></div>
-        <div><dt data-en="residential buildings to protect">lakóház, amelyet meg kell védened</dt><dd>60</dd></div>
-        <div><dt data-en="different endings">különböző befejezés</dt><dd>5</dd></div>
-        <div><dt data-en="languages: Hungarian, English, German, French, Russian">nyelv: magyar, angol, német, francia, orosz</dt><dd>5</dd></div>
-      </dl>
-    </article>
-  </div>
-
-  <div role="tabpanel" id="p-alkalmazasok" aria-labelledby="tab-alkalmazasok" hidden>
-    <article class="game tall">
-      <img class="cover" src="assets/manysi-borito.webp" width="1080" height="1350" loading="lazy" alt="Rajz: magyar fiú sólyommal és manysi lány rénszarvassal köszön egymásnak a havas tájban. Felirat: Magyar-Manysi kezdő nyelvlecke" data-en-alt="Drawing: a Hungarian boy with a falcon and a Mansi girl with a reindeer greet each other in a snowy landscape. Caption: Hungarian–Mansi beginner’s language course">
-      <div class="body">
-        <div>
-          <h2 data-en="Hungarian–Mansi beginner’s course">Magyar–manysi kezdő nyelvlecke</h2>
-          <p data-en="Mansi is one of the closest relatives of Hungarian, spoken in Western Siberia. This beginner’s course starts with the Mansi Cyrillic alphabet, then shows how many everyday words the two languages still share: хӯл – hal (fish), ка̄т – kéz (hand), вит – víz (water).">A manysi a magyar egyik legközelebbi rokon nyelve, Nyugat-Szibériában beszélik. A kezdő nyelvlecke a manysi cirill ábécével indul, aztán megmutatja, mennyi hétköznapi szó közös máig a két nyelvben: хӯл – hal, ка̄т – kéz, вит – víz.</p>
-          <p data-en="Eight lessons that can be opened in any order: alphabet, cognates, numbers, the dual number, family, verbs, nature and a short conversation. Each lesson ends with multiple-choice exercises.">Nyolc lecke, bármilyen sorrendben megnyitható: ábécé, rokon szavak, számok, kettes szám, család, igék, természet és egy rövid párbeszéd. Minden lecke végén feleletválasztós gyakorlás vár.</p>
-          <p class="note" data-en="The app’s interface is in Hungarian. It works on phones and computers without installation, and your progress is saved in your browser. There is no audio; the word forms come from open linguistic sources and have not yet been reviewed by a linguist.">Telefonon és számítógépen is használható, telepíteni nem kell, a haladásodat a böngésződ menti. Felolvasás nincs benne; a szóalakok nyílt nyelvészeti forrásokból származnak, nyelvész még nem lektorálta őket.</p>
-          <div class="cta"><a class="btn main" href="manysi/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Open the app">Alkalmazás megnyitása</span></a></div>
-        </div>
-        <div class="shots">
-          <img src="assets/manysi-betuk.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: betűkártyák a „Hamis barátok” csoportból" data-en-alt="Screenshot: letter cards from the “False friends” group">
-          <img src="assets/manysi-kviz.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: feladat a rokon szavak leckéjéből" data-en-alt="Screenshot: an exercise from the cognates lesson">
-        </div>
-      </div>
-      <dl>
-        <div><dt data-en="lessons">lecke</dt><dd>8</dd></div>
-        <div><dt data-en="letter cards">betűkártya</dt><dd>50</dd></div>
-        <div><dt data-en="words and phrases">szó és kifejezés</dt><dd>167</dd></div>
-        <div><dt data-en="exercise types">feladattípus</dt><dd>6</dd></div>
-      </dl>
-    </article>
-    <article class="game">
-      <img class="cover mid" src="assets/kinai-borito.svg" width="1600" height="686" loading="lazy" alt="Kínai írásjegyek gyakorlónégyzetekben: nǐ hǎo (szia) és xièxie (köszönöm)" data-en-alt="Chinese characters in practice squares: nǐ hǎo (hello) and xièxie (thank you)">
-      <div class="body">
-        <div>
-          <h2 data-en="Nǐ hǎo! Chinese for Hungarians">Nǐ hǎo! Kínai nyelv magyaroknak</h2>
-          <p data-en="A beginner’s Chinese (Mandarin) course for Hungarian speakers, from the first greeting to the first conversation. Every word comes with its characters, pronunciation and stroke order, and the grammar is explained by comparison with Hungarian.">Kezdő kínai (mandarin) nyelvlecke magyar anyanyelvűeknek, az első köszönéstől az első beszélgetésig. Minden szóhoz írásjegy, kiejtés és vonássorrend jár, a nyelvtant pedig a magyarhoz mérve magyarázza el.</p>
-          <p data-en="You can practise with quizzes, sentence building, handwriting and spaced flashcards, and look words up in the built-in dictionary.">Gyakorolhatsz kvízekkel, mondatépítéssel, kézírással és időzített szókártyákkal, a szavakat pedig a beépített szótárban is megtalálod.</p>
-          <p class="note" data-en="The app’s interface is in Hungarian. It works on phones and computers without installation, and your progress is saved in your browser. Audio uses your device’s built-in Chinese voice.">Telefonon és számítógépen is használható, telepíteni nem kell, a haladásodat a böngésződ menti. A felolvasás a készüléked beépített kínai hangját használja.</p>
-          <div class="cta"><a class="btn main" href="kinai/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Open the app">Alkalmazás megnyitása</span></a></div>
-        </div>
-        <div class="shots">
-          <img src="assets/kinai-lecke.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: az első lecke szókártyái" data-en-alt="Screenshot: word cards of the first lesson">
-          <img src="assets/kinai-kiejtes.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a négy hang bemutatása a Kiejtés részben" data-en-alt="Screenshot: the four tones in the pronunciation section">
-        </div>
-      </div>
-      <dl>
-        <div><dt data-en="lessons">lecke</dt><dd>12</dd></div>
-        <div><dt data-en="words">szó</dt><dd>250</dd></div>
-        <div><dt data-en="example sentences">példamondat</dt><dd>115</dd></div>
-        <div><dt data-en="characters with stroke order">írásjegy vonássorrenddel</dt><dd>305</dd></div>
-      </dl>
-    </article>
+      </article>
   </div>
 </div></section>
 
@@ -208,6 +154,103 @@ footer{border-top:1px solid #143421;padding:36px 0;color:var(--soft);font-size:1
   </ul>
 </div></section>
 </main>
+
+<style>
+dialog{width:min(1120px,100% - 24px);max-height:92dvh;padding:0;border:1px solid #2f7a4b;border-radius:26px;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#020804d9}html:has(dialog[open]){overflow:hidden}
+.close{position:sticky;top:12px;z-index:2;float:right;width:46px;height:46px;margin:12px 12px -58px 0;border:1px solid #2f7a4b;border-radius:50%;background:#06120bf0;color:#fff;font:400 28px/1 system-ui,sans-serif;cursor:pointer}.close:hover{border-color:var(--green)}
+.game.tall{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.game.tall .cover{aspect-ratio:auto;height:100%;min-height:0;object-fit:contain;object-position:50% 50%;background:linear-gradient(#463853 50%,#eef0f3 50%)}
+.game.tall .body{grid-template-columns:minmax(0,1fr)}.game.tall .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game.tall dl{grid-column:1/-1}
+.cover{aspect-ratio:21/9;width:100%;object-fit:cover;object-position:50% 72%}.cover.mid{object-position:50% 50%}
+.body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(24px,4vw,48px)}
+.body h2{margin-bottom:20px}.body p+p{margin-top:16px}.body p{color:#d3e4d9;max-width:38em}
+.body .note{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px}
+.body .cta{margin-top:28px}
+.shots{display:grid;gap:14px;align-content:start}.shots img{border-radius:16px;border:1px solid var(--line);width:100%}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line)}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:24px clamp(16px,2.5vw,32px)}dl div+div{border-left:1px solid var(--line)}
+dd{margin:0;font-size:34px;font-weight:800;line-height:1.15;color:var(--green)}dl>div:nth-child(3) dd{color:var(--amber)}dl>div:nth-child(4) dd{color:var(--blue)}
+dt{font-size:15px;line-height:1.4;color:var(--soft)}
+@media(max-width:820px){.game.tall{display:block}.game.tall .cover{aspect-ratio:4/5;height:auto}.body{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/9}dl{grid-template-columns:repeat(2,minmax(0,1fr))}dl div:nth-child(3){border-left:0}dl div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.cta .btn{width:100%}}
+</style>
+<dialog id="d-1956" aria-labelledby="h-1956">
+  <button class="close" type="button" aria-label="Bezárás" data-en-aria="Close">×</button>
+    <article class="game">
+      <img class="cover" src="assets/1956-borito.webp" width="1600" height="900" loading="lazy" alt="Festett illusztráció: nemzetőrök barikádnál, lyukas zászló és sárga villamos egy budapesti utcán" data-en-alt="Painted illustration: National Guards at a barricade, a flag with a hole and a yellow tram on a Budapest street">
+      <div class="body">
+        <div>
+          <h2 id="h-1956" data-en="1956 – In the Cellar and on the Barricade">1956 – A Pincében és a Barikádon</h2>
+          <p data-en="Budapest, after 23 October 1956. The Revolution has driven out the Communist leadership and the Soviet army has begun to withdraw, but uncertainty is great. Are the Soviets really leaving, or are they preparing a counter-attack?">Budapest, 1956. október 23. után. A forradalom elűzte a kommunista vezetést, és a szovjet hadsereg is elkezdett kivonulni, ám nagy a bizonytalanság. Tényleg elmennek, vagy nagy ellentámadásra készülnek?</p>
+          <p data-en="Your task is to organise civil defence in one district of the city. Set up shelters, supply the residents with food and medicine, recruit National Guards, and prepare for the attack of 4 November. Keep hope alive among the civilians, because your decisions may have irreversible consequences.">A feladatod, hogy a város egyik kerületében megszervezd a polgári védelmet. Alakíts ki óvóhelyeket, lásd el a lakókat élelmiszerrel és gyógyszerrel, toborozz nemzetőröket, és készülj fel a november 4-i támadásra. Tartsd életben a reményt a civilekben, mert a döntéseidnek visszafordíthatatlan következményei lehetnek.</p>
+          <p class="note" data-en="Based on real historical events, but set in a fictional location with a fictional storyline. Best played on a computer with a mouse. No installation needed, and your progress is saved in your browser.">Valódi történelmi eseményen alapul, de fiktív helyszínen és történettel játszódik. Számítógépen, egérrel a legjobb. Telepíteni nem kell, az állást a böngésződ menti.</p>
+          <div class="cta"><a class="btn main" href="1956/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Start the game">Játék indítása</span></a></div>
+        </div>
+        <div class="shots">
+          <img src="assets/jatek-ter.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a Nemzetőrség épülete és a piac" data-en-alt="Screenshot: the National Guard building and the market">
+          <img src="assets/jatek-korut.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a körút, a bérházak és a pályaudvar" data-en-alt="Screenshot: the boulevard, the tenements and the railway station">
+        </div>
+      </div>
+      <dl>
+        <div><dt data-en="days, from 1 to 4 November">nap, november 1-jétől 4-ig</dt><dd>4</dd></div>
+        <div><dt data-en="residential buildings to protect">lakóház, amelyet meg kell védened</dt><dd>60</dd></div>
+        <div><dt data-en="different endings">különböző befejezés</dt><dd>5</dd></div>
+        <div><dt data-en="languages: Hungarian, English, German, French, Russian">nyelv: magyar, angol, német, francia, orosz</dt><dd>5</dd></div>
+      </dl>
+    </article>
+</dialog>
+<dialog id="d-manysi" aria-labelledby="h-manysi">
+  <button class="close" type="button" aria-label="Bezárás" data-en-aria="Close">×</button>
+    <article class="game tall">
+      <img class="cover" src="assets/manysi-borito.webp" width="1080" height="1350" loading="lazy" alt="Rajz: magyar fiú sólyommal és manysi lány rénszarvassal köszön egymásnak a havas tájban. Felirat: Magyar-Manysi kezdő nyelvlecke" data-en-alt="Drawing: a Hungarian boy with a falcon and a Mansi girl with a reindeer greet each other in a snowy landscape. Caption: Hungarian–Mansi beginner’s language course">
+      <div class="body">
+        <div>
+          <h2 id="h-manysi" data-en="Hungarian–Mansi beginner’s course">Magyar–manysi kezdő nyelvlecke</h2>
+          <p data-en="Mansi is one of the closest relatives of Hungarian, spoken in Western Siberia. This beginner’s course starts with the Mansi Cyrillic alphabet, then shows how many everyday words the two languages still share: хӯл – hal (fish), ка̄т – kéz (hand), вит – víz (water).">A manysi a magyar egyik legközelebbi rokon nyelve, Nyugat-Szibériában beszélik. A kezdő nyelvlecke a manysi cirill ábécével indul, aztán megmutatja, mennyi hétköznapi szó közös máig a két nyelvben: хӯл – hal, ка̄т – kéz, вит – víz.</p>
+          <p data-en="Eight lessons that can be opened in any order: alphabet, cognates, numbers, the dual number, family, verbs, nature and a short conversation. Each lesson ends with multiple-choice exercises.">Nyolc lecke, bármilyen sorrendben megnyitható: ábécé, rokon szavak, számok, kettes szám, család, igék, természet és egy rövid párbeszéd. Minden lecke végén feleletválasztós gyakorlás vár.</p>
+          <p class="note" data-en="The app’s interface is in Hungarian. It works on phones and computers without installation, and your progress is saved in your browser. There is no audio; the word forms come from open linguistic sources and have not yet been reviewed by a linguist.">Telefonon és számítógépen is használható, telepíteni nem kell, a haladásodat a böngésződ menti. Felolvasás nincs benne; a szóalakok nyílt nyelvészeti forrásokból származnak, nyelvész még nem lektorálta őket.</p>
+          <div class="cta"><a class="btn main" href="manysi/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Open the app">Alkalmazás megnyitása</span></a></div>
+        </div>
+        <div class="shots">
+          <img src="assets/manysi-betuk.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: betűkártyák a „Hamis barátok” csoportból" data-en-alt="Screenshot: letter cards from the “False friends” group">
+          <img src="assets/manysi-kviz.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: feladat a rokon szavak leckéjéből" data-en-alt="Screenshot: an exercise from the cognates lesson">
+        </div>
+      </div>
+      <dl>
+        <div><dt data-en="lessons">lecke</dt><dd>8</dd></div>
+        <div><dt data-en="letter cards">betűkártya</dt><dd>50</dd></div>
+        <div><dt data-en="words and phrases">szó és kifejezés</dt><dd>167</dd></div>
+        <div><dt data-en="exercise types">feladattípus</dt><dd>6</dd></div>
+      </dl>
+    </article>
+</dialog>
+<dialog id="d-kinai" aria-labelledby="h-kinai">
+  <button class="close" type="button" aria-label="Bezárás" data-en-aria="Close">×</button>
+    <article class="game">
+      <img class="cover mid" src="assets/kinai-borito.svg" width="1600" height="686" loading="lazy" alt="Kínai írásjegyek gyakorlónégyzetekben: nǐ hǎo (szia) és xièxie (köszönöm)" data-en-alt="Chinese characters in practice squares: nǐ hǎo (hello) and xièxie (thank you)">
+      <div class="body">
+        <div>
+          <h2 id="h-kinai" data-en="Nǐ hǎo! Chinese for Hungarians">Nǐ hǎo! Kínai nyelv magyaroknak</h2>
+          <p data-en="A beginner’s Chinese (Mandarin) course for Hungarian speakers, from the first greeting to the first conversation. Every word comes with its characters, pronunciation and stroke order, and the grammar is explained by comparison with Hungarian.">Kezdő kínai (mandarin) nyelvlecke magyar anyanyelvűeknek, az első köszönéstől az első beszélgetésig. Minden szóhoz írásjegy, kiejtés és vonássorrend jár, a nyelvtant pedig a magyarhoz mérve magyarázza el.</p>
+          <p data-en="You can practise with quizzes, sentence building, handwriting and spaced flashcards, and look words up in the built-in dictionary.">Gyakorolhatsz kvízekkel, mondatépítéssel, kézírással és időzített szókártyákkal, a szavakat pedig a beépített szótárban is megtalálod.</p>
+          <p class="note" data-en="The app’s interface is in Hungarian. It works on phones and computers without installation, and your progress is saved in your browser. Audio uses your device’s built-in Chinese voice.">Telefonon és számítógépen is használható, telepíteni nem kell, a haladásodat a böngésződ menti. A felolvasás a készüléked beépített kínai hangját használja.</p>
+          <div class="cta"><a class="btn main" href="kinai/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Open the app">Alkalmazás megnyitása</span></a></div>
+        </div>
+        <div class="shots">
+          <img src="assets/kinai-lecke.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: az első lecke szókártyái" data-en-alt="Screenshot: word cards of the first lesson">
+          <img src="assets/kinai-kiejtes.webp" width="960" height="540" loading="lazy" alt="Képernyőkép: a négy hang bemutatása a Kiejtés részben" data-en-alt="Screenshot: the four tones in the pronunciation section">
+        </div>
+      </div>
+      <dl>
+        <div><dt data-en="lessons">lecke</dt><dd>12</dd></div>
+        <div><dt data-en="words">szó</dt><dd>250</dd></div>
+        <div><dt data-en="example sentences">példamondat</dt><dd>115</dd></div>
+        <div><dt data-en="characters with stroke order">írásjegy vonássorrenddel</dt><dd>305</dd></div>
+      </dl>
+    </article>
+</dialog>
 <footer><div class="wrap">
   <p data-en="I’m Dániel Csík. I was born in 1985 and live in Hungary. I develop games and applications that run in the browser, using innovative solutions.">Csík Dániel vagyok, Magyarországon élek, 1985-ben születtem. Böngészőben futtatható játékok és alkalmazások fejlesztésével foglalkozom, innovatív megoldások révén.</p>
   <div>© 2026 Csík Dániel</div>
@@ -230,16 +273,9 @@ footer{border-top:1px solid #143421;padding:36px 0;color:var(--soft);font-size:1
   langBtn.onclick = () => { const l = root.lang === 'hu' ? 'en' : 'hu'; setLang(l); try { localStorage.setItem('csik_lang', l); } catch (e) {} };
   try { if (localStorage.getItem('csik_lang') === 'en') setLang('en'); } catch (e) {}
 
-  // --- Games / Apps tabs ---
-  const tabs = $$('[role=tab]'), names = ['jatekok', 'alkalmazasok'];
-  function pick(n) { tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById('p-' + names[i]).hidden = !on; }); }
-  tabs.forEach((t, i) => {
-    t.onclick = () => pick(i);
-    t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { pick(1 - i); tabs[1 - i].focus(); } };
-  });
-  function open(hash) { const n = names.indexOf(hash.slice(1)); if (n < 0) return false; pick(n); document.getElementById('munkak').scrollIntoView(); return true; }
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { if (open(a.hash)) { e.preventDefault(); history.replaceState(null, '', a.hash); } }));
-  addEventListener('hashchange', () => open(location.hash)); open(location.hash);
+  // --- Details windows ---
+  $$('[data-open]').forEach(b => b.onclick = () => { const d = document.getElementById(b.dataset.open); d.showModal(); d.scrollTop = 0; });
+  $$('dialog').forEach(d => d.onclick = e => { if (e.target === d || e.target.classList.contains('close')) d.close(); });
 }
 </script>
 </body>

@@ -10,3 +10,5 @@ Csík Dániel weboldala. Statikus oldal, nincs build lépés.
 - `manysi/` – a „Ма̄ньси ла̄тыӈ” magyar–manysi kezdő nyelvlecke futtatható másolata a `01RicefieldUniversity/Manysi` repóból (a `tools/` mappa nélkül)
 
 Cloudflare Pages beállítás: Framework preset `None`, Build command üres, Build output directory `/`.
+
+Ha egy játékot vagy leckét a saját repójából frissítesz ide, ezeket meg kell tartani benne: a `../assets/vissza.css` hivatkozás és a `csik-vissza` link („← Csík App”), az `og:` megosztási adatok, az 1956-nál pedig a beállítások ablak „← Csík App” gombja (`1956/js/main.js`). Az 1956 itteni másolatában nincs PayPal-cím.

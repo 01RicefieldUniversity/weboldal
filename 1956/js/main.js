@@ -85,7 +85,7 @@ function modalPlain(html, buttons) { pauseFor(); const box = $('#modal-box'); bo
 const OK = () => [{ label: t('ok'), fn: closeModal }];
 function infoModal(back) { modalPlain(`<h2>${t('title')}</h2><pre>${t('credits')}</pre>`, [{ label: t('ok'), fn: () => { closeModal(); if (back) back(); } }]); }
 function settings() {
-  const m = modalPlain(`<h2>⚙ ${t('settings')}</h2><label>${t('music_vol')} <input id="vm" type="range" min="0" max="1" step="0.01" value="${A.mv}"></label><label>${t('sfx_vol')} <input id="vs" type="range" min="0" max="1" step="0.01" value="${A.sv}"></label><label>${t('info')} <button class="infob" id="ib">i</button></label>`, [{ label: t('ok'), fn: closeModal }]);
+  const m = modalPlain(`<h2>⚙ ${t('settings')}</h2><label>${t('music_vol')} <input id="vm" type="range" min="0" max="1" step="0.01" value="${A.mv}"></label><label>${t('sfx_vol')} <input id="vs" type="range" min="0" max="1" step="0.01" value="${A.sv}"></label><label>${t('info')} <button class="infob" id="ib">i</button></label>`, [{ label: t('ok'), fn: closeModal }, { label: '← Csík App', fn: () => { G.save(); location.href = '../#jatekok'; } }]);
   const up = () => A.setVol(+m.querySelector('#vm').value, +m.querySelector('#vs').value); m.querySelector('#vm').oninput = up; m.querySelector('#vs').oninput = () => { up(); A.sfx('click'); };
   m.querySelector('#ib').onclick = () => { closeModal(); infoModal(settings); };
 }

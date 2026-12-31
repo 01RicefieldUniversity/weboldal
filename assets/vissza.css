@@ -1,0 +1,4 @@
+/* „← Csík App” sáv a játékok és leckék tetején. Használat: <a class="csik-vissza" href="../#oktatas"><img src="../assets/logo-jel.svg" alt="" width="19" height="20">← Csík App</a> */
+.csik-vissza{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:6px 16px;background:#06120b;border-bottom:1px solid #1d4a2e;color:#f3faf5;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none}
+.csik-vissza:hover{background:#10281a;color:#fff}.csik-vissza img{width:auto;height:22px}
+.csik-vissza:focus-visible{outline:3px solid #4ade80;outline-offset:-3px}
