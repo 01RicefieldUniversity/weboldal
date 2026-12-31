@@ -47,13 +47,15 @@ header .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
 .logo{margin-right:auto}.logo img{width:auto;height:50px}
 nav{display:flex;gap:4px}nav a{padding:10px 13px;border-radius:10px;font-size:16px;font-weight:500;text-decoration:none;color:#dcebe1}nav a:hover{background:#11301d;color:#fff}
 #lang{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #2b5c3d;border-radius:12px;background:#10281a;color:#8fa898;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
+.yt{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 13px;margin-right:-16px;border:1px solid #2b5c3d;border-radius:12px;background:#10281a;color:#fff;font-size:15px;font-weight:700;text-decoration:none}.yt:hover{border-color:var(--green)}.yt svg{width:25px;height:25px;flex:none}
 #lang:hover{border-color:var(--green)}#lang svg{width:20px;height:20px;color:var(--green)}
 html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
-@media(max-width:760px){html{scroll-padding-top:124px}header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}nav{order:3;width:100%;justify-content:space-between;padding-bottom:4px}nav a{padding:10px 8px}}
+@media(max-width:760px){html{scroll-padding-top:124px}header .wrap{flex-wrap:wrap;gap:0 10px;padding-top:8px}.yt{margin-right:0}nav{order:3;width:100%;justify-content:space-between;padding-bottom:4px}nav a{padding:10px 8px}}@media(max-width:480px){.yt{padding:0 9px}.yt span{display:none}}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="assets/logo.svg" alt="Csík App" width="117" height="48"></a>
   <nav aria-label="Menü" data-en-aria="Menu"><a href="#jatekok" data-en="Games">Játékok</a><a href="#oktatas" data-en="Learning">Oktatás</a><a href="#info" data-en="Info">Infó</a></nav>
+  <a class="yt" href="https://www.youtube.com/@csikmedia" target="_blank" rel="noopener" title="YouTube-csatornám" aria-label="YouTube-csatornám (új lapon nyílik)" data-en-aria="My YouTube channel (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4" fill="#ef4444"/><path d="M10 8.6v6.800l5.800-3.400z" fill="#fff"/></svg><span>YouTube</span></a>
   <button id="lang" type="button" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19M12 2.5c-6 6-6 13 0 19"/></svg><span class="hu">HU</span><span class="en">EN</span></button>
 </div></header>
 
