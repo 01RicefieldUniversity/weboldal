@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Csík App – ingyenes oktató programok és játékok</title>
-<meta name="description" content="Böngészőben futtatható oktató programok és játékok, ingyen. 1956 – A Pincében és a Barikádon stratégiai játék és kínai nyelvlecke magyaroknak, telepítés nélkül.">
+<meta name="description" content="Böngészőben futtatható oktató programok és játékok, ingyen. 1956 – A Pincében és a Barikádon stratégiai játék valamint kínai és manysi nyelvlecke magyaroknak, telepítés nélkül.">
 <meta name="theme-color" content="#06120b">
 <link rel="canonical" href="https://csik.app/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -63,12 +63,13 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,64px);align-items:center}
 .hero h1{display:flex;align-items:center;gap:clamp(14px,2vw,22px);font-size:clamp(46px,6.4vw,74px);font-weight:800}
 .hero h1 img{width:auto;height:1.55em}.hero h1 b{font-weight:inherit;color:#ff6a13}
-.hero p{margin:14px 0 32px;max-width:34em;font-size:19px;color:#d3e4d9}
+.hero p{margin:14px 0 0;max-width:34em;font-size:19px;color:#d3e4d9}
 .hero .lead{margin:26px 0 0;font-size:clamp(22px,2.5vw,27px);line-height:1.35;font-weight:700;color:#fff;text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
-.scene{position:relative;border:1px solid #27603b;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 30px 80px #000a}
-.scene img{width:100%}
-.scene .pill{position:absolute;left:16px;bottom:16px;background:#06120be8}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.doors a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(14px,2vw,24px) clamp(10px,1.6vw,20px) clamp(18px,2.2vw,28px);border:1px solid #27603b;border-radius:26px;background:linear-gradient(#123420,#0c2215);box-shadow:0 24px 60px #0008;text-decoration:none;transition:.25s}
+.doors a:hover{border-color:var(--green);transform:translateY(-6px)}.doors img{width:100%;transition:.25s}.doors a:hover img{transform:scale(1.04)}
+.doors strong{margin-top:14px;font-size:clamp(21px,2.4vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.02em}.doors span{margin-top:4px;font-size:clamp(14px,1.3vw,16px);line-height:1.4;color:var(--soft)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="hero"><div class="wrap">
@@ -76,9 +77,11 @@ html[lang=hu] #lang .hu,html[lang=en] #lang .en{color:#fff}
     <h1><img src="assets/logo-jel.svg" alt="" width="610" height="650"><span><b>Csík</b> App</span></h1>
     <p class="lead" data-en="Free educational programs and games that run in your browser.">Böngészőben futtatható oktató programok és játékok, ingyen.</p>
     <p data-en="On this website you’ll find the applications I’ve developed myself.">A weboldalon a saját fejlesztésű alkalmazásaimat találod.</p>
-    <div class="cta"><a class="btn main" href="1956/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg><span data-en="Play 1956">Az 1956 indítása</span></a><a class="btn" href="#jatekok" data-en="About the game">A játék ismertetője</a></div>
   </div>
-  <a class="scene" href="1956/" aria-label="Az 1956 – A Pincében és a Barikádon indítása" data-en-aria="Play 1956 – In the Cellar and on the Barricade"><img src="assets/jatek-varos.webp" width="1200" height="675" alt="Képernyőkép a játékból: budapesti bérházak, körút és piac felülnézetből" data-en-alt="Screenshot from the game: Budapest tenements, a boulevard and a market seen from above"><span class="pill" data-en="Playable now">Már játszható</span></a>
+  <div class="doors">
+    <a href="#jatekok"><img src="assets/ikon-jatekok.svg" width="400" height="320" alt=""><strong data-en="Games">Játékok</strong><span data-en="Play in your browser">Játssz a böngésződben</span></a>
+    <a href="#alkalmazasok"><img src="assets/ikon-oktatas.svg" width="400" height="320" alt=""><strong data-en="Learning">Oktatás</strong><span data-en="Language courses for beginners">Kezdő nyelvleckék</span></a>
+  </div>
 </div></section>
 
 <style>
@@ -198,9 +201,10 @@ footer{border-top:1px solid #143421;padding:36px 0;color:var(--soft);font-size:1
 @media(max-width:460px){.ways li{flex-wrap:wrap}.ways div{flex-basis:100%}.ways .btn{width:100%}}
 </style>
 <section class="info" id="info"><div class="wrap">
-  <div><h2 data-en="Info">Infó</h2><p data-en="Follow me on X for news about my games and apps.">A játékaimmal és alkalmazásaimmal kapcsolatos hírekért kövess az X-en.</p></div>
+  <div><h2 data-en="Info">Infó</h2><p data-en="Follow me on X or LinkedIn for news about my games and apps.">A játékaimmal és alkalmazásaimmal kapcsolatos hírekért kövess az X-en vagy a LinkedInen.</p></div>
   <ul class="ways">
     <li><div><small data-en="X profile">X profil</small><strong>@pol_apost</strong></div><a class="btn" href="https://x.com/pol_apost" target="_blank" rel="noopener" data-en="Open">Megnyitás</a></li>
+    <li><div><small data-en="LinkedIn profile">LinkedIn-profil</small><strong>Csík Dániel</strong></div><a class="btn" href="https://www.linkedin.com/in/d%C3%A1niel-cs%C3%ADk-4441b1451" target="_blank" rel="noopener" data-en="Open">Megnyitás</a></li>
   </ul>
 </div></section>
 </main>
