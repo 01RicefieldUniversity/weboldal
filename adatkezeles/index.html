@@ -31,7 +31,7 @@ button{float:right;margin:0 0 12px 16px;min-height:44px;padding:0 16px;border:1p
   <small>Érvényes: 2026. december 31-től</small>
   <p class="short"><b>Röviden:</b> nincs regisztráció, nincs reklám, és az oldal nem használ sütit.</p>
   <h2>Ki kezeli az adatokat?</h2>
-  <p>A csik.app oldalt Csík Dániel magánszemélyként működteti. Kapcsolat: <span class="mail">info [kukac] csik.app</span>. Ha írsz, a leveledet és az e-mail-címedet csak a válaszadáshoz használja.</p>
+  <p>A csik.app oldalt Csík Dániel magánszemélyként működteti. Kapcsolat: üzenetben, <a href="https://www.linkedin.com/in/d%C3%A1niel-cs%C3%ADk-4441b1451" rel="noopener" target="_blank">Csík Dániel LinkedIn-profilján</a>. Ha írsz, az üzenetedet csak a válaszadáshoz használja.</p>
   <h2>Látogatottság mérése</h2>
   <p>A Cloudflare Web Analytics összesítve mutatja, hány látogatás érkezett, melyik oldalt nyitották meg, melyik országból, honnan és milyen böngészővel. Sütit nem használ, és nem követi az egyes látogatókat. A cél az oldal fejlesztése, a jogalap az üzemeltető jogos érdeke. Az adatok legfeljebb hat hónapra visszamenőleg nézhetők meg.</p>
   <h2>Tárhely</h2>
@@ -41,14 +41,14 @@ button{float:right;margin:0 0 12px 16px;min-height:44px;padding:0 16px;border:1p
   <h2>Külső linkek</h2>
   <p>A YouTube, az X, a LinkedIn és a Telegram oldalán az ő szabályzatuk érvényes.</p>
   <h2>Jogaid</h2>
-  <p>Tájékoztatást, hozzáférést, helyesbítést, törlést és korlátozást kérhetsz, és tiltakozhatsz az adatkezelés ellen a fenti címen. Panaszt a Nemzeti Adatvédelmi és Információszabadság Hatóságnál tehetsz (1055 Budapest, Falk Miksa utca 9–11., <a href="https://www.naih.hu" rel="noopener" target="_blank">naih.hu</a>), vagy bírósághoz fordulhatsz.</p>
+  <p>Tájékoztatást, hozzáférést, helyesbítést, törlést és korlátozást kérhetsz, és tiltakozhatsz az adatkezelés ellen a fenti elérhetőségen. Panaszt a Nemzeti Adatvédelmi és Információszabadság Hatóságnál tehetsz (1055 Budapest, Falk Miksa utca 9–11., <a href="https://www.naih.hu" rel="noopener" target="_blank">naih.hu</a>), vagy bírósághoz fordulhatsz.</p>
 </article>
 <article id="en" lang="en" hidden>
   <h1>Privacy notice</h1>
   <small>Effective from 31 December 2026. If the two versions differ, the Hungarian one applies.</small>
   <p class="short"><b>In short:</b> no registration, no ads, and this site does not use cookies.</p>
   <h2>Who is responsible?</h2>
-  <p>csik.app is run by Dániel Csík as a private individual. Contact: <span class="mail">info [at] csik.app</span>. If you write, your message and email address are used only to reply to you.</p>
+  <p>csik.app is run by Dániel Csík as a private individual. Contact: by message on <a href="https://www.linkedin.com/in/d%C3%A1niel-cs%C3%ADk-4441b1451" rel="noopener" target="_blank">Dániel Csík’s LinkedIn profile</a>. If you write, your message is used only to reply to you.</p>
   <h2>Visitor statistics</h2>
   <p>Cloudflare Web Analytics shows aggregated figures: the number of visits, the pages opened, and visitors’ country, referring site and browser. It uses no cookies and does not track individual visitors. The purpose is to improve the site; the legal basis is the operator’s legitimate interest. The data can be viewed for up to the previous six months.</p>
   <h2>Hosting</h2>
@@ -58,15 +58,12 @@ button{float:right;margin:0 0 12px 16px;min-height:44px;padding:0 16px;border:1p
   <h2>External links</h2>
   <p>YouTube, X, LinkedIn and Telegram have their own privacy policies.</p>
   <h2>Your rights</h2>
-  <p>You can ask for information, access, correction, deletion or restriction, and object to the processing, at the address above. You can complain to the Hungarian data protection authority, NAIH (1055 Budapest, Falk Miksa utca 9–11, <a href="https://www.naih.hu" rel="noopener" target="_blank">naih.hu</a>), or go to court.</p>
+  <p>You can ask for information, access, correction, deletion or restriction, and object to the processing, using the contact above. You can complain to the Hungarian data protection authority, NAIH (1055 Budapest, Falk Miksa utca 9–11, <a href="https://www.naih.hu" rel="noopener" target="_blank">naih.hu</a>), or go to court.</p>
 </article>
 </main>
 <script>
 {
   const $ = i => document.getElementById(i), b = $('lang'), T = { hu: document.title, en: 'Privacy notice – Csík App' };
-  // The address is put together here so that it cannot simply be harvested from the source.
-  const m = ['info', 'csik.app'].join('@');
-  document.querySelectorAll('.mail').forEach(e => { const a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m; e.replaceChildren(a); });
   const set = l => { document.documentElement.lang = l; document.title = T[l]; $('hu').hidden = l !== 'hu'; $('en').hidden = l !== 'en'; b.textContent = l === 'hu' ? 'English' : 'Magyar'; };
   b.onclick = () => { const l = $('en').hidden ? 'en' : 'hu'; set(l); try { localStorage.setItem('csik_lang', l); } catch (e) {} };
   try { if (localStorage.getItem('csik_lang') === 'en') set('en'); } catch (e) {}

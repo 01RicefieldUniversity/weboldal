@@ -20,5 +20,5 @@ Csík Dániel weboldala: ingyenes, böngészőben futó játékok és oktató pr
 
 ## Stílus és adatvédelem
 - Sötétzöld felület, narancs Csík App logó (`assets/logo*.svg`), Inter betű. A színek az `index.html` elején, a `:root` alatt vannak.
-- Személyes e-mail-cím ne kerüljön az oldalra; a nyilvános cím az info@csik.app.
+- Személyes e-mail-cím ne kerüljön az oldalra; a nyilvános kapcsolat Dániel LinkedIn-profilja (az info@csik.app nem működik).
 - Új adattárolás, mérés vagy külső szolgáltatás esetén frissítsd az `adatkezeles/index.html` oldalt mindkét nyelven.
