@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Panelpolis – Egy lakótelep története</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Építs fel és vezess egy kelet-európai panellakótelepet 1965-től 2030-ig. Ingyenes 3D városépítő stratégiai játék a böngésződben.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Panelpolis – Egy lakótelep története">
+<meta property="og:description" content="Építs fel és vezess egy kelet-európai panellakótelepet 1965-től 2030-ig. Ingyenes 3D városépítő stratégiai játék a böngésződben.">
+<meta property="og:url" content="https://csik.app/panelpolis/">
+<meta property="og:image" content="https://csik.app/assets/og-panelpolis.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Panelpolis: épülő panelházak és beköltöző család">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/vissza.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden></div>
+<div id="screens"></div>
+<div id="modal" hidden></div>
+<div id="toasts"></div>
+<div id="tip" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<noscript>A játékhoz JavaScript kell.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

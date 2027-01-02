@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Panelpolis – egyensúly-teszt</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;background:#06120b;color:#f3faf5;padding:20px}table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid #1d4a2e;padding:4px 10px;text-align:left}button{font:inherit;padding:8px 16px}pre{color:#b9cdc0}</style>
+</head>
+<body>
+<h1>Panelpolis – egyensúly-teszt</h1>
+<p>Három gépi játékos a Síkságon, rajzolás nélkül. Cél: hanyag → Gettó vagy csőd; átlagos → 50–65 pont; gondos → 70 pont fölött.</p>
+<button id="run">Futtatás (stílusonként 3 játék)</button>
+<div id="out"></div>
+<script type="module">
+import { runBot } from './js/sim/bot.js';
+const out = document.getElementById('out'), NAME = { sloppy: 'hanyag', average: 'átlagos', careful: 'gondos' };
+document.getElementById('run').onclick = async () => {
+  out.innerHTML = '<p>Fut…</p>'; const rows = [];
+  for (const k of ['sloppy', 'average', 'careful']) for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 10)); const r = runBot(k, { trace: i === 0 }); rows.push(r);
+    out.innerHTML = '<table><tr><th>Stílus</th><th>Eredmény</th><th>Pont</th><th>Év</th><th>Lakók</th><th>Pénz</th><th>Elég./Bizt./Kihaszn./Munka/Állapot</th><th>Döntések</th></tr>' + rows.map(x => `<tr><td>${NAME[x.style]}</td><td>${x.kind}</td><td>${x.total}</td><td>${x.year}</td><td>${x.pop}</td><td>${x.money}</td><td>${Object.values(x.P).join(' / ')}</td><td>${x.top.join(', ')}</td></tr>`).join('') + '</table>' + rows.filter(x => x.log.length).map(x => `<pre>${NAME[x.style]}\n${x.log.join('\n')}</pre>`).join(''); }
+};
+</script>
+</body>
+</html>
